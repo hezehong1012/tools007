@@ -19,5 +19,5 @@ html_handling = "auto-trailing-slash"
 not_found_handling = "none"
 
 # LLM 用 API キーはコードに書かない。
-# 本番: npx wrangler secret put LLM_API_KEY
-# ローカル: .dev.vars に LLM_API_KEY=... を置く（.gitignore 済み）
+# 本番: npx wrangler secret put LLM_TOOLS007_KEY
+# ローカル: .dev.vars に LLM_TOOLS007_KEY=... を置く（.gitignore 済み）

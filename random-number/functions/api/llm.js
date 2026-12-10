@@ -1,7 +1,7 @@
 /* POST /api/llm
  * 自然言語の指示から数列・数値を生成（OpenAI 互換ゲートウェイ経由）。
  * 入力はサーバーへ送信され、生成処理のみに使用。保存しない。
- * API キーは Pages の secret（LLM_API_KEY）に保存し、クライアントへは一切渡さない。
+ * API キーは Pages の secret（LLM_TOOLS007_KEY）に保存し、クライアントへは一切渡さない。
  */
 const MODEL = 'deepseek-v4.1-flash-1017';
 const ENDPOINT = 'https://tokendance.space/gateway/v1/chat/completions';
@@ -17,7 +17,7 @@ export async function onRequestPost(context) {
   if (!prompt) return json({ error: 'empty prompt' }, 400);
   if (prompt.length > MAX_PROMPT) return json({ error: 'prompt too long' }, 400);
 
-  const key = env.LLM_API_KEY;
+  const key = env.LLM_TOOLS007_KEY;
   if (!key) return json({ error: 'llm key missing' }, 500);
 
   const sys = [

@@ -50,7 +50,7 @@ sitemap は `https://tools007.com/random-number/sitemap.xml`（8 URL）。長尾
 ## API
 
 - `POST /random-number/api/llm` `{prompt}` → `{numbers:[...], note}`。OpenAI 互換ゲートウェイ経由、1〜100件。
-  キーは Worker secret `LLM_API_KEY`（`npx wrangler secret put LLM_API_KEY`）。未設定時は 500 を返す。
+  キーは Worker secret `LLM_TOOLS007_KEY`（`npx wrangler secret put LLM_TOOLS007_KEY`）。未設定時は 500 を返す。
 
 ## 数値の上限
 

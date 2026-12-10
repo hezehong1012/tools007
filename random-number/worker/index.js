@@ -3,7 +3,7 @@
  * ルーティング:
  *   /                     → dist/index.html（ツール一覧ハブ）
  *   /random-number/       → dist/random-number/index.html（日本語トップ）
- *   /random-number/api/llm→ LLM 生成 API（秘密鍵は secret LLM_API_KEY）
+ *   /random-number/api/llm→ LLM 生成 API（秘密鍵は secret LLM_TOOLS007_KEY）
  *   その他                → dist 内の静的ファイル、無ければ 404.html
  *
  * アセットは dist をそのまま公開するので、URL パスと dist 内のパスが一致する。

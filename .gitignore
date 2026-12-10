@@ -6,3 +6,4 @@ dist/
 _xlsx-test.xlsx
 *.log
 .DS_Store
+.workbuddy/
