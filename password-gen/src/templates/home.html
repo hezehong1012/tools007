@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{t.home.meta_title}}</title>
+<meta name="description" content="{{t.home.meta_desc}}" />
+{{hreflang}}
+<link rel="canonical" href="{{canonical}}" />
+<link rel="stylesheet" href="{{base}}/css/style.css" />
+{{jsonld}}
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{site}}/">{{t.common.brand}}</a>
+    <nav class="langs" aria-label="Language">
+      {{langlinks}}
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <h1>{{t.home.h1}}</h1>
+  <p class="lead">{{t.home.lead}}</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="pw-length">{{t.home.length}}</label>
+      <input type="range" id="pw-length" min="4" max="64" value="16" />
+      <output id="length-val" for="pw-length">16</output>
+    </div>
+
+    <div class="opts">
+      <label><input type="checkbox" id="opt-upper" checked /> <span>{{t.home.uppercase}}</span></label>
+      <label><input type="checkbox" id="opt-lower" checked /> <span>{{t.home.lowercase}}</span></label>
+      <label><input type="checkbox" id="opt-digit" checked /> <span>{{t.home.numbers}}</span></label>
+      <label><input type="checkbox" id="opt-symbol" /> <span>{{t.home.symbols}}</span></label>
+      <label><input type="checkbox" id="opt-similar" /> <span>{{t.home.exclude_similar}}</span></label>
+    </div>
+
+    <button type="button" class="primary" id="btn-gen">{{t.home.generate}}</button>
+  </section>
+
+  <section class="card result">
+    <div class="result-head">
+      <h2>{{t.home.result}}</h2>
+      <span class="strength" id="strength" hidden></span>
+    </div>
+    <div class="pw-box">
+      <code id="pw-value">{{t.home.no_result}}</code>
+      <button type="button" class="ghost" id="btn-copy" disabled>{{t.home.copy}}</button>
+    </div>
+    <p class="privacy">{{t.home.privacy_pill}}</p>
+  </section>
+
+  <p class="back"><a href="{{site}}/">{{t.common.back_hub}} →</a></p>
+</main>
+
+<footer class="site-footer">
+  <p>{{t.common.rights}}</p>
+</footer>
+
+<script src="{{base}}/js/tool.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "工具列表",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "密码生成器｜安全随机密码，浏览器本地生成 - tools007",
+    "meta_desc": "使用密码学安全随机数在浏览器本地生成强密码。可自定义长度和字符类型，无需注册，密码不会上传到服务器。",
+    "h1": "密码生成器",
+    "lead": "在浏览器本地即时生成安全的随机密码。",
+    "length": "长度",
+    "uppercase": "大写字母 (A-Z)",
+    "lowercase": "小写字母 (a-z)",
+    "numbers": "数字 (0-9)",
+    "symbols": "特殊符号 (!@#$ 等)",
+    "exclude_similar": "排除易混淆字符 (0, O, 1, l)",
+    "generate": "生成密码",
+    "result": "生成的密码",
+    "no_result": "点击“生成密码”按钮开始。",
+    "copy": "复制",
+    "copied": "已复制",
+    "strength": "强度",
+    "strength_1": "弱",
+    "strength_2": "一般",
+    "strength_3": "强",
+    "strength_4": "非常强",
+    "privacy_pill": "仅在浏览器本地生成，绝不上传服务器",
+    "err_no_charset": "请至少选择一种字符类型。"
+  }
+}

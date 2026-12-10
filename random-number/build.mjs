@@ -202,6 +202,7 @@ footer{margin-top:40px;font-size:12px;color:#94a3b8}
   <p class="lead">登録不要で使える無料のオンラインツール。</p>
   <div class="grid">
     <a class="card" href="${BASE}/"><strong>乱数ジェネくん</strong><span>乱数・数列・パスワードをブラウザ内で安全に生成</span></a>
+    <a class="card" href="/password-gen/"><strong>パスワード生成</strong><span>安全なランダムパスワードをブラウザ内で生成（日/英/簡体/繁体）</span></a>
   </div>
   <footer>© tools007</footer>
 </main>

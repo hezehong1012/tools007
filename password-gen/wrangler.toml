@@ -1,0 +1,19 @@
+# tools007 — password-gen（静的アセット）
+# 配置先: https://tools007.com/password-gen/
+# デプロイ: node build.mjs && npx wrangler deploy
+name = "tools007-password-gen"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+
+# より具体的なパス側が優先される（既存の tools007.com/* Worker より優先）
+# ※ TOML の都合上、テーブル（[assets]）より前に置くこと
+routes = [
+  { pattern = "tools007.com/password-gen", zone_name = "tools007.com" },
+  { pattern = "tools007.com/password-gen/*", zone_name = "tools007.com" }
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"

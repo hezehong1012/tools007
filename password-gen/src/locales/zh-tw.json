@@ -1,0 +1,31 @@
+{
+  "common": {
+    "brand": "tools007",
+    "back_hub": "工具列表",
+    "rights": "© 2026 tools007"
+  },
+  "home": {
+    "meta_title": "密碼產生器｜安全隨機密碼，瀏覽器本機產生 - tools007",
+    "meta_desc": "使用密碼學安全亂數在瀏覽器本機產生強密碼。可自訂長度與字元類型，無需註冊，密碼不會上傳伺服器。",
+    "h1": "密碼產生器",
+    "lead": "在瀏覽器本機即時產生安全的隨機密碼。",
+    "length": "長度",
+    "uppercase": "大寫字母 (A-Z)",
+    "lowercase": "小寫字母 (a-z)",
+    "numbers": "數字 (0-9)",
+    "symbols": "特殊符號 (!@#$ 等)",
+    "exclude_similar": "排除易混淆字元 (0, O, 1, l)",
+    "generate": "產生密碼",
+    "result": "產生的密碼",
+    "no_result": "點擊「產生密碼」按鈕開始。",
+    "copy": "複製",
+    "copied": "已複製",
+    "strength": "強度",
+    "strength_1": "弱",
+    "strength_2": "普通",
+    "strength_3": "強",
+    "strength_4": "非常強",
+    "privacy_pill": "僅在瀏覽器本機產生，絕不上傳伺服器",
+    "err_no_charset": "請至少選擇一種字元類型。"
+  }
+}
