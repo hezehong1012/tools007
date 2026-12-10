@@ -5,17 +5,18 @@ name = "tools007"
 main = "worker/index.js"
 compatibility_date = "2026-01-01"
 
+# ゾーン全体をこの Worker が受ける（ルートはツール一覧ハブ）
+# ※ TOML の都合上、テーブル（[assets]）より前に置くこと
+routes = [
+  { pattern = "tools007.com/*", zone_name = "tools007.com" }
+]
+
 # dist をそのまま公開。URL パス = dist 内パス（例: /random-number/css/style.css）
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
-
-# ゾーン全体をこの Worker が受ける（ルートはツール一覧ハブ）
-routes = [
-  { pattern = "tools007.com/*", zone_name = "tools007.com" }
-]
 
 # LLM 用 API キーはコードに書かない。
 # 本番: npx wrangler secret put LLM_API_KEY
