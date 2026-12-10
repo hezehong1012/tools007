@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>乱数の仕組み：疑似乱数・真性乱数と代表アルゴリズムを図解【乱数ジェネくん】</title>
+<meta name="description" content="乱数には「疑似乱数」と「真性乱数」があり、線形合同法・メルセンヌツイスタ・CSPRNG などの方式があります。剰余の偏りと拒絶サンプリングを具体的な数字例と図で分かりやすく解説。" />
+<meta property="og:title" content="乱数の仕組み：疑似乱数・真性乱数とアルゴリズムを図解" />
+<meta property="og:description" content="線形合同法、メルセンヌツイスタ、CSPRNG、量子乱数の違い。剰余の偏りを数字例で解説。" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="ja_JP" />
+<link rel="canonical" href="https://ja-ransu-generator.driflyn.com/mechanism/" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "乱数の仕組み：疑似乱数・真性乱数と代表アルゴリズム",
+      "description": "線形合同法・メルセンヌツイスタ・CSPRNG・量子乱数の違いと、剰余の偏り・拒絶サンプリングの解説。",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "乱数ジェネくん運営" },
+      "publisher": { "@type": "Organization", "name": "乱数ジェネくん" },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ja-ransu-generator.driflyn.com/" },
+        { "@type": "ListItem", "position": 2, "name": "乱数の仕組み", "item": "https://ja-ransu-generator.driflyn.com/mechanism/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <p class="site-name"><a href="/">乱数ジェネくん</a></p>
+  <nav aria-label="サイト内メニュー">
+    <a href="/password/">パスワード生成</a>
+    <a href="/mechanism/" aria-current="page">乱数の仕組み</a>
+    <a href="/excel/">Excelでの方法</a>
+    <a href="/code/">各言語のコード</a>
+    <a href="/faq/">FAQ</a>
+  </nav>
+</header>
+
+<main>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 乱数の仕組み</nav>
+<h1>乱数の仕組み：「疑似乱数」と「真性乱数」は何が違うのか</h1>
+<p class="answer">コンピューターが作る乱数の多くは、実は<strong>決まった計算手順で作られた「疑似乱数」</strong>です。見た目はランダムでも、仕組みを知れば性質と弱点が分かります。このページでは、代表的な方式と「偏り」が生まれる理由、そして当サイトのツールがなぜ CSPRNG と拒絶サンプリングを使うのかを説明します。</p>
+
+<h2>1. 疑似乱数と真性乱数</h2>
+<figure class="hero">
+  <svg viewBox="0 0 640 230" role="img" aria-label="疑似乱数は種から決定論的に作られ、真性乱数は物理現象から作られる比較図">
+    <rect x="0" y="0" width="640" height="230" rx="12" fill="#e8f0fd"/>
+    <rect x="24" y="30" width="280" height="175" rx="10" fill="#fff" stroke="#2f6fd0" stroke-width="2.5"/>
+    <text x="164" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#1d55b8">疑似乱数（PRNG）</text>
+    <rect x="60" y="78" width="70" height="44" rx="6" fill="#f2f6fd" stroke="#2f6fd0"/>
+    <text x="95" y="106" text-anchor="middle" font-size="14" font-weight="700">種(seed)</text>
+    <path d="M138 100 h26" stroke="#2f6fd0" stroke-width="2.5" marker-end="url(#a2)"/>
+    <rect x="172" y="78" width="100" height="44" rx="6" fill="#2f6fd0"/>
+    <text x="222" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">決定論的な</text>
+    <text x="222" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">計算アルゴリズム</text>
+    <text x="164" y="152" text-anchor="middle" font-size="13" fill="#1d2433">同じ種 → 同じ列が再現する</text>
+    <text x="164" y="174" text-anchor="middle" font-size="13" fill="#1d2433">周期がある／高速・安価</text>
+    <rect x="336" y="30" width="280" height="175" rx="10" fill="#fff" stroke="#2e7d4f" stroke-width="2.5"/>
+    <text x="476" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#2e7d4f">真性乱数（TRNG）</text>
+    <rect x="372" y="78" width="90" height="44" rx="6" fill="#eaf6ee" stroke="#2e7d4f"/>
+    <text x="417" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e7d4f">物理現象</text>
+    <text x="417" y="114" text-anchor="middle" font-size="11" fill="#2e7d4f">熱・量子など</text>
+    <path d="M470 100 h26" stroke="#2e7d4f" stroke-width="2.5" marker-end="url(#a2)"/>
+    <rect x="504" y="78" width="80" height="44" rx="6" fill="#2e7d4f"/>
+    <text x="544" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">予測不能な</text>
+    <text x="544" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">出力</text>
+    <text x="476" y="152" text-anchor="middle" font-size="13" fill="#1d2433">再現できない／予測不能</text>
+    <text x="476" y="174" text-anchor="middle" font-size="13" fill="#1d2433">装置が必要・低速になりがち</text>
+    <defs><marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L8 4.5 L0 9 z" fill="#2f6fd0"/></marker></defs>
+  </svg>
+  <figcaption>疑似乱数は「種」と「計算」で決まる数列。真性乱数は物理現象の揺らぎそのものを使う。</figcaption>
+</figure>
+<p>シミュレーションやゲームでは、結果を再現したり検証したりするため、むしろ種を固定できる疑似乱数が適しています。一方、パスワードや暗号では「次の値を予測できない」ことが必須なので、暗号学的な乱数が必要です。</p>
+
+<h2>2. 代表的な疑似乱数アルゴリズム</h2>
+
+<h3>線形合同法（LCG：Linear Congruential Generator）</h3>
+<p>次の値を <code>X<sub>n+1</sub> = (a × X<sub>n</sub> + c) mod m</code> という1本の式で求める、最も基本的な方式です。計算が軽く、Java の <code>java.util.Random</code>（48bit LCG）や各種組み込み機器で使われてきました。弱点は、値の並びに相関が出やすく、多次元でプロットすると規則的な模様が見えること。暗号には不適です。</p>
+
+<h3>メルセンヌ・ツイスタ（MT19937）</h3>
+<p>周期が <code>2<sup>19937</sup> − 1</code> と極めて長く、統計的な性質が優れているため、Python の <code>random</code>、R の既定 RNG、PHP の <code>mt_rand</code> などで採用されています。ただし<strong>暗号学的に安全ではなく</strong>、十分な長さの出力を観測されると内部状態を復元できてしまう点に注意が必要です。</p>
+
+<h3>暗号論的擬似乱数生成器（CSPRNG）</h3>
+<p>「次の値が予測できない」ことを設計要件にした乱数生成器の総称です。OS がハードウェアの揺らぎを取り込んで提供する <code>/dev/urandom</code>（Linux）、<code>getrandom</code>、Windows の <code>BCryptGenRandom</code>、ブラウザの <code>crypto.getRandomValues()</code> などが該当します。当サイトのツールもこの Web Crypto API を使っています。</p>
+
+<table>
+  <tr><th>方式</th><th>周期</th><th>予測不能性</th><th>主な用途</th></tr>
+  <tr><td>線形合同法</td><td>短め・相関あり</td><td>低い</td><td>簡易シミュレーション</td></tr>
+  <tr><td>メルセンヌ・ツイスタ</td><td>2<sup>19937</sup>−1</td><td>低い（暗号不可）</td><td>数値計算・ゲーム</td></tr>
+  <tr><td>CSPRNG</td><td>実質的に十分</td><td>高い</td><td>暗号・トークン・抽選</td></tr>
+</table>
+
+<h2>3. 「剰余の偏り」は数字で見るとよく分かる</h2>
+<p>0〜9 の整数（10通り）を作りたいとします。手元には 4bit の値、つまり 0〜15（16通り）が均等に得られるとします。ここで単純に <code>x mod 10</code> を計算すると——</p>
+<ul>
+  <li>x = 0〜9 はそのまま 0〜9 になる</li>
+  <li>x = 10〜15 はそれぞれ 0〜5 に戻る（例：10→0、15→5）</li>
+</ul>
+<p>すると <strong>0〜5 は2回の出現チャンス（確率 2/16）、6〜9 は1回（確率 1/16）</strong>となり、0〜5 が 2 倍出やすい計算になります。これが剰余の偏りです。</p>
+<p><strong>拒絶サンプリング</strong>では、「10 の倍数で 16 を超えない最大値」＝ 10 を境界にし、<strong>x が 10 以上なら捨ててもう一度引き直し</strong>、0〜9 のときだけ採用します。引き直し後に残る値はどれも確率が等しく、見事に偏りが消えます。引き直しの確率は 6/16（37.5%）ですが、平均して 1.6 回引けばよいだけなので速度への影響はごくわずかです。</p>
+
+<h2>4. 真性乱数の源：物理と量子</h2>
+<p>真性乱数は、本質的に予測不能な物理現象を利用します。身近な例では、サイコロやルーレット、回路の<strong>熱雑音</strong>（抵抗の中の電子の揺らぎ）があります。<strong>量子乱数</strong>は、光子の偏光や量子トンネル効果といった、量子力学的な確率現象を源にする方式で、原理的に予測不能とされます。</p>
+<p>これらをチップ化したのがハードウェア乱数生成器で、CPU の <code>RDRAND / RDSEED</code> 命令、TPM や HSM などがあります。OS の CSPRNG は、こうしたハードウェア源から定期的に「種」を補給し、予測不能性を保っています。</p>
+
+<h2>5. 実務での選び方（私たちの判断）</h2>
+<ul>
+  <li><strong>抽選・パスワード・トークン</strong>：CSPRNG 一択。<code>Math.random()</code> や <code>rand()</code> は使わない。</li>
+  <li><strong>再現性が必要なシミュレーション</strong>：MT19937 などを選び、種を明示して記録する。</li>
+  <li><strong>整数への変換</strong>：範囲が割り切れない場合は必ず拒絶サンプリングを使う。</li>
+</ul>
+<p>プログラム上の具体的な書き方は、<a href="/code/">各言語のコードページ</a>にまとめています。Excel で同じことをしたい場合は<a href="/excel/">Excel での乱数生成ページ</a>をご覧ください。</p>
+<nav><a href="/">← ツールに戻って乱数を生成する</a></nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/about/">このサイトについて</a> ・
+    <a href="/privacy/">プライバシーポリシー</a> ・
+    <a href="/faq/">よくある質問</a>
+  </nav>
+  <p class="note">© 2026 乱数ジェネくん</p>
+</footer>
+</body>
+</html>

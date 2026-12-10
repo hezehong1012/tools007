@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ja-ransu-generator.driflyn.com/sitemap.xml

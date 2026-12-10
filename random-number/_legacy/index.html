@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>乱数生成ツール｜登録不要・重複なし対応の無料ジェネレーター【乱数ジェネくん】</title>
+<meta name="description" content="暗号学的に安全な乱数をブラウザ内で生成する無料ツール。最小・最大の範囲指定、重複なし抽選、10進/16進、サイコロ、CSVダウンロードに対応。登録不要でサーバー送信もありません。" />
+<meta name="google-site-verification" content="待GSC创建资源后填入" />
+<meta property="og:title" content="乱数生成ツール｜重複なし・サイコロ対応の無料ジェネレーター" />
+<meta property="og:description" content="偏りのない安全な乱数をブラウザだけで生成。範囲指定・重複なし抽選・16進・CSV出力・サイコロまで無料。" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ja_JP" />
+<link rel="canonical" href="https://ja-ransu-generator.driflyn.com/" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "乱数ジェネくん",
+      "url": "https://ja-ransu-generator.driflyn.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "featureList": "範囲指定, 重複なし抽選, 10進/16進, サイコロ, CSVダウンロード, 生成履歴",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "description": "暗号学的 CSPRNG と拒絶サンプリングで偏りのない乱数を生成する無料ツール。すべて端末内で処理されサーバー送信はない。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ja-ransu-generator.driflyn.com/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <p class="site-name"><a href="/">乱数ジェネくん</a></p>
+  <nav aria-label="サイト内メニュー">
+    <a href="/password/">パスワード生成</a>
+    <a href="/mechanism/">乱数の仕組み</a>
+    <a href="/excel/">Excelでの方法</a>
+    <a href="/code/">各言語のコード</a>
+    <a href="/faq/">FAQ</a>
+  </nav>
+</header>
+
+<main>
+<h1>乱数生成ツール：範囲指定・重複なし・サイコロまで無料</h1>
+<p class="answer">最小値・最大値を入れてボタンを押すだけで、<strong>偏りのない乱数</strong>をすぐ生成。<strong>重複なしの抽選</strong>、10進・16進、サイコロ、CSV 出力に対応しています。登録は不要で、入力した数値が外部に送られることもありません。</p>
+
+<figure class="hero">
+  <svg viewBox="0 0 640 190" role="img" aria-label="データは端末内だけで処理され、サーバーへの送信はないことを示す流れ図">
+    <rect x="0" y="0" width="640" height="190" rx="12" fill="#e8f0fd"/>
+    <rect x="28" y="55" width="120" height="80" rx="10" fill="#fff" stroke="#2f6fd0" stroke-width="2.5"/>
+    <text x="88" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">範囲・個数を</text>
+    <text x="88" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">入力</text>
+    <path d="M155 95 h46" stroke="#2f6fd0" stroke-width="3" marker-end="url(#ar)"/>
+    <rect x="210" y="40" width="200" height="110" rx="10" fill="#2f6fd0"/>
+    <text x="310" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">あなたの端末内で</text>
+    <text x="310" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">CSPRNG が生成</text>
+    <text x="310" y="132" text-anchor="middle" font-size="12.5" fill="#d6e4fb">拒絶サンプリングで偏り除去</text>
+    <path d="M418 95 h46" stroke="#2f6fd0" stroke-width="3" marker-end="url(#ar)"/>
+    <rect x="472" y="55" width="140" height="80" rx="10" fill="#fff" stroke="#2f6fd0" stroke-width="2.5"/>
+    <text x="542" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">結果表示・</text>
+    <text x="542" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">CSV 保存</text>
+    <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L8 4.5 L0 9 z" fill="#2f6fd0"/></marker></defs>
+    <text x="310" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d4f">🔒 サーバー送信なし・履歴も端末に保存</text>
+  </svg>
+  <figcaption>すべての処理がブラウザ内で完結。数値が外に出ないので、席次や当選番号の抽選にも安心して使えます。</figcaption>
+</figure>
+
+<div class="tool" id="tool">
+  <div class="modes" role="tablist" aria-label="生成モード">
+    <button type="button" id="mode-range" role="tab" aria-selected="true">範囲を指定して生成</button>
+    <button type="button" id="mode-dice" role="tab" aria-selected="false">サイコロを振る</button>
+  </div>
+
+  <div id="panel-range">
+    <div class="field">
+      <label for="r-valtype">値の種類</label>
+      <select id="r-valtype" aria-label="値の種類">
+        <option value="integer">整数</option>
+        <option value="decimal">小数（実数）</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="r-min">最小値</label>
+      <input id="r-min" type="number" inputmode="decimal" value="1" />
+    </div>
+    <div class="field">
+      <label for="r-max">最大値</label>
+      <input id="r-max" type="number" inputmode="decimal" value="100" />
+    </div>
+    <div class="field">
+      <label for="r-count">生成する個数</label>
+      <input id="r-count" type="number" inputmode="numeric" min="1" value="10" />
+    </div>
+    <div class="field" id="field-dec" hidden>
+      <label for="r-dec">小数の桁数</label>
+      <input id="r-dec" type="number" inputmode="numeric" min="0" max="10" value="2" />
+    </div>
+    <div class="field" id="field-int-opts">
+      <label>重複・基数</label>
+      <span class="inline"><input id="r-unique" type="checkbox" checked /> <span>重複なしで抽選</span></span>
+      <select id="r-base" aria-label="基数">
+        <option value="10">10進数</option>
+        <option value="16">16進数</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="r-sort">結果の並び</label>
+      <select id="r-sort" aria-label="並び替え">
+        <option value="none">生成順のまま</option>
+        <option value="asc">昇順（小→大）</option>
+        <option value="desc">降順（大→小）</option>
+      </select>
+    </div>
+    <p class="note"><button type="button" class="btn btn-ghost" id="btn-lottery" style="padding:.3em .9em">くじ引きの例（1〜100から10個）を入力</button></p>
+  </div>
+
+  <div id="panel-dice" hidden>
+    <div class="field">
+      <label for="d-faces">面の数</label>
+      <input id="d-faces" type="number" inputmode="numeric" min="2" value="6" />
+    </div>
+    <div class="field">
+      <label for="d-count">振る回数</label>
+      <input id="d-count" type="number" inputmode="numeric" min="1" value="2" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" id="btn-gen">乱数を生成する</button>
+    <button type="button" class="btn btn-ghost" id="btn-copy">結果をコピー</button>
+    <button type="button" class="btn btn-ghost" id="btn-csv">CSV ダウンロード</button>
+    <button type="button" class="btn btn-ghost" id="btn-xls">Excel ダウンロード</button>
+    <span class="note" id="copy-state"></span>
+  </div>
+  <p id="msg-err" class="err" hidden></p>
+
+  <div class="result-box" id="out-box" hidden>
+    <div class="numbers" id="out-numbers" aria-live="polite"></div>
+    <p class="summary" id="out-summary"></p>
+  </div>
+
+  <div class="history">
+    <details>
+      <summary>生成履歴（この端末に保存・直近10件）</summary>
+      <ol id="hist-list"></ol>
+      <p><button type="button" class="btn btn-ghost" id="btn-clear-hist" style="padding:.3em .9em">履歴を消去</button></p>
+    </details>
+  </div>
+  <p class="privacy-pill">🔒 入力データは端末内処理のみ。サーバーへの送信・保存はありません。</p>
+</div>
+
+<h2>このツールが「偏りのない乱数」にこだわる理由</h2>
+<p>手軽な乱数生成のなかには、<code>Math.random()</code> をそのまま使い、<code>最小値 + 乱数 × 幅</code> のような単純な計算で整数を作るものが少なくありません。この方法では、剰余（あまり）の関係で<strong>特定の値がわずかに出やすくなる「剰余の偏り」</strong>が残ります。小さな範囲では誤差レベルですが、公平な抽選では無視できません。</p>
+<p>乱数ジェネくんは、<strong>暗号学的に安全な <code>crypto.getRandomValues()</code></strong> を使い、範囲を均等に分けられない端数部分を捨てる「<strong>拒絶サンプリング</strong>」を組み合わせています。これにより、範囲内のどの値も確率が完全に等しくなります。仕組みの詳細は<a href="/mechanism/">乱数の仕組みのページ</a>で図解しています。</p>
+
+<h2>主な使いどころ</h2>
+<ul>
+  <li><strong>重複なしの抽選・くじ引き</strong>：景品の当選番号、座席・班分け、掃除当番の決定</li>
+  <li><strong>ゲームやシミュレーション</strong>：サイコロの出目、カードの並び、確率の検証</li>
+  <li><strong>開発・テスト</strong>：16進のダミー値、テスト用 ID の一括生成（<a href="/code/">各言語のコード</a>も参照）</li>
+  <li><strong>安全なパスワードの作成</strong>：予測不能なランダム文字列が必要なときは<a href="/password/">パスワード生成ツール</a>（強度表示付き）</li>
+  <li><strong>表計算</strong>：Excel で同じことをしたい場合は<a href="/excel/">Excel での乱数生成ページ</a>へ</li>
+</ul>
+
+<h2>よくある質問</h2>
+<p>「本当に無料？」「スマホでも動く？」「乱数の再現性は？」といった質問は<a href="/faq/">FAQ ページ</a>にまとめています。</p>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/about/">このサイトについて</a> ・
+    <a href="/privacy/">プライバシーポリシー</a> ・
+    <a href="/faq/">よくある質問</a>
+  </nav>
+  <p class="note">© 2026 乱数ジェネくん</p>
+</footer>
+
+<script src="/js/tool.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>各プログラミング言語の乱数生成コード一覧｜Python/Java/C/JS/PHP/R/VBA【乱数ジェネくん】</title>
+<meta name="description" content="Python・Java・C・JavaScript・PHP・R・VBAで乱数を生成する実行可能コードを一覧。通常の乱数と暗号学的に安全な乱数の使い分け、各言語の注意点も具体的に解説します。" />
+<meta property="og:title" content="各言語の乱数生成コード一覧（Python/Java/C/JS/PHP/R/VBA）" />
+<meta property="og:description" content="通常の乱数とCSPRNGの使い分け、言語ごとの注意点付き。" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="ja_JP" />
+<link rel="canonical" href="https://ja-ransu-generator.driflyn.com/code/" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "各プログラミング言語の乱数生成コード一覧",
+      "description": "Python・Java・C・JavaScript・PHP・R・VBA の乱数生成コードと、通常乱数・CSPRNG の使い分け。",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "乱数ジェネくん運営" },
+      "publisher": { "@type": "Organization", "name": "乱数ジェネくん" },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ja-ransu-generator.driflyn.com/" },
+        { "@type": "ListItem", "position": 2, "name": "各言語のコード", "item": "https://ja-ransu-generator.driflyn.com/code/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <p class="site-name"><a href="/">乱数ジェネくん</a></p>
+  <nav aria-label="サイト内メニュー">
+    <a href="/password/">パスワード生成</a>
+    <a href="/mechanism/">乱数の仕組み</a>
+    <a href="/excel/">Excelでの方法</a>
+    <a href="/code/" aria-current="page">各言語のコード</a>
+    <a href="/faq/">FAQ</a>
+  </nav>
+</header>
+
+<main>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 各言語のコード</nav>
+<h1>各プログラミング言語の乱数生成コード一覧</h1>
+<p class="answer">言語ごとに「手軽な乱数」と「暗号学的に安全な乱数」は別の関数です。<strong>シミュレーションは前者、パスワード・トークン・抽選は後者</strong>と使い分けてください。各言語の実行可能なコードと注意点をタブでまとめています。</p>
+
+<div class="lang-tabs" role="tablist" aria-label="言語選択">
+  <button type="button" role="tab" data-lang="python" aria-selected="true">Python</button>
+  <button type="button" role="tab" data-lang="java" aria-selected="false">Java</button>
+  <button type="button" role="tab" data-lang="c" aria-selected="false">C</button>
+  <button type="button" role="tab" data-lang="js" aria-selected="false">JavaScript</button>
+  <button type="button" role="tab" data-lang="php" aria-selected="false">PHP</button>
+  <button type="button" role="tab" data-lang="r" aria-selected="false">R</button>
+  <button type="button" role="tab" data-lang="vba" aria-selected="false">VBA</button>
+</div>
+
+<section class="lang-panel" data-panel="python">
+  <h2>Python</h2>
+  <pre><code>import random
+
+random.seed(42)                          # 再現したいときは種を固定
+print(random.randint(1, 100))            # 1〜100の整数（両端を含む）
+
+# 重複なしで複数個（母集団から非復元抽出）
+print(random.sample(range(1, 101), 10))
+
+# セキュリティ用途（パスワード・トークン）
+import secrets
+print(secrets.randbelow(100) + 1)        # CSPRNG</code></pre>
+  <p class="note">注意：<code>random</code> はメルセンヌ・ツイスタで暗号には不適。安全な値には <code>secrets</code> モジュールを使います。</p>
+</section>
+
+<section class="lang-panel" data-panel="java" hidden>
+  <h2>Java</h2>
+  <pre><code>import java.util.Random;
+import java.security.SecureRandom;
+
+Random r = new Random(42);                // LCG・予測可能
+System.out.println(r.nextInt(100) + 1);   // 0〜99 + 1
+
+SecureRandom sr = new SecureRandom();     // CSPRNG
+System.out.println(sr.nextInt(100) + 1);</code></pre>
+  <p class="note">注意：<code>java.util.Random</code> は48bit LCG でシードから予測できます。抽選・認証情報には <code>SecureRandom</code> を選んでください。</p>
+</section>
+
+<section class="lang-panel" data-panel="c" hidden>
+  <h2>C</h2>
+  <pre><code>#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+srand((unsigned)time(NULL));
+int x = rand() % 100 + 1;          // 実装依存・剰余の偏りあり
+
+// BSD/macOS なら arc4random_uniform で偏りなし
+int y = arc4random_uniform(100) + 1;</code></pre>
+  <p class="note">注意：<code>rand()</code> の品質は処理系に依存し、<code>% 100</code> には偏りがあります。利用可能なら <code>arc4random_uniform</code> や OS の CSPRNG を使います。</p>
+</section>
+
+<section class="lang-panel" data-panel="js" hidden>
+  <h2>JavaScript</h2>
+  <pre><code>// シミュレーション向け（非暗号）
+const x = Math.floor(Math.random() * 100) + 1;
+
+// 暗号学的（ブラウザ / Node 18+ の Web Crypto）
+const buf = new Uint32Array(1);
+crypto.getRandomValues(buf);
+const y = buf[0] % 100 + 1;   // 厳密には拒絶サンプリングが望ましい</code></pre>
+  <p class="note">注意：<code>Math.random()</code> は暗号用途に使えません。<code>crypto.getRandomValues</code> を使い、整数化では拒絶サンプリングで偏りを除きます（当サイトの実装と同じ方式）。</p>
+</section>
+
+<section class="lang-panel" data-panel="php" hidden>
+  <h2>PHP</h2>
+  <pre><code>// CSPRNG（推奨）
+$x = random_int(1, 100);
+
+// メルセンヌ・ツイスタ（暗号不可）
+$y = mt_rand(1, 100);</code></pre>
+  <p class="note">注意：<code>random_int</code> は OS の CSPRNG を使う安全な関数で例外を投げることがあります。<code>mt_rand</code> は統計・表示用途にとどめます。</p>
+</section>
+
+<section class="lang-panel" data-panel="r" hidden>
+  <h2>R</h2>
+  <pre><code>set.seed(42)                                   # 再現性の確保
+sample(1:100, size = 10)                       # 重複なし（非復元）
+sample(1:100, size = 10, replace = TRUE)      # 重複あり（復元）</code></pre>
+  <p class="note">注意：既定 RNG はメルセンヌ・ツイスタ。分析結果の再現には <code>set.seed</code> を必ず記録します。</p>
+</section>
+
+<section class="lang-panel" data-panel="vba" hidden>
+  <h2>VBA（Excel）</h2>
+  <pre><code>Randomize
+Dim x As Long
+x = Int(Rnd * 100) + 1          ' 1〜100</code></pre>
+  <p class="note">注意：<code>Rnd</code> は簡易な疑似乱数です。<code>Randomize</code> を呼ばないと起動のたび同じ列になります。実務の抽選には<a href="/excel/">ワークシート関数の手順</a>が便利です。</p>
+</section>
+
+<h2>共通の原則</h2>
+<ul>
+  <li>パスワード・トークン・公平な抽選には、各言語の CSPRNG 系関数を使う</li>
+  <li>整数を作るとき範囲が割り切れない場合は、拒絶サンプリングで偏りを除く</li>
+  <li>シミュレーションでは種を固定し、再現できるよう記録する</li>
+</ul>
+<p>背景となる理論は<a href="/mechanism/">乱数の仕組み</a>、表計算だけで済ませたい場合は<a href="/excel/">Excel ページ</a>をご覧ください。</p>
+<nav><a href="/">← ツールに戻る</a></nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/about/">このサイトについて</a> ・
+    <a href="/privacy/">プライバシーポリシー</a> ・
+    <a href="/faq/">よくある質問</a>
+  </nav>
+  <p class="note">© 2026 乱数ジェネくん</p>
+</footer>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.lang-tabs button');
+  var panels = document.querySelectorAll('.lang-panel');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var lang = tab.getAttribute('data-lang');
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== lang; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>よくある質問：無料・重複なし・履歴・16進など【乱数ジェネくん】</title>
+<meta name="description" content="乱数ジェネくんのよくある質問。無料か、スマホ対応か、重複なし抽選の方法、生成上限、データの保存先、16進出力、再現性について回答します。" />
+<link rel="canonical" href="https://ja-ransu-generator.driflyn.com/faq/" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "本当に無料で使えますか？登録は必要ですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "はい、すべての機能が無料で、会員登録やメールアドレスの入力は不要です。ページを開いてすぐに使えます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "スマートフォンでも動きますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "はい、スマホ・タブレット・PC の各画面幅に合わせて表示が変わるレスポンシブ設計です。特別なアプリのインストールも必要ありません。" }
+    },
+    {
+      "@type": "Question",
+      "name": "重複なしで抽選するにはどうすればいいですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "範囲モードの「重複なしで抽選」にチェックを入れて生成してください。同じ値が2回以上出ない形で、指定した個数を抽出します。" }
+    },
+    {
+      "@type": "Question",
+      "name": "1回に何個まで生成できますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "1回あたり最大10,000個です。結果はコピーのほかCSVファイルでダウンロードできます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "入力したデータや生成結果はサーバーに保存されますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "いいえ。乱数の生成はすべてブラウザ内で完了し、サーバーへの送信はありません。生成履歴もお使いの端末のlocalStorageに保存され、「履歴を消去」でいつでも削除できます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "16進数で出力したり、サイコロを振ったりできますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "はい。基数の選択で16進数に切り替えられるほか、サイコロモードで面数と回数を指定して振り、合計と平均も確認できます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "同じ乱数を後から再現できますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "公平な抽選向けに暗号学的な予測不能な乱数を使っているため、同じ列を再現することはできません。シミュレーションなどで再現性が必要な場合は、種を固定できる各言語の方法をコードページで紹介しています。" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <p class="site-name"><a href="/">乱数ジェネくん</a></p>
+  <nav aria-label="サイト内メニュー">
+    <a href="/password/">パスワード生成</a>
+    <a href="/mechanism/">乱数の仕組み</a>
+    <a href="/excel/">Excelでの方法</a>
+    <a href="/code/">各言語のコード</a>
+    <a href="/faq/" aria-current="page">FAQ</a>
+  </nav>
+</header>
+
+<main>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ よくある質問</nav>
+<h1>よくある質問（FAQ）</h1>
+
+<h2>本当に無料ですか？登録は必要ですか？</h2>
+<p>はい、すべての機能が無料で、会員登録やメールアドレスの入力は不要です。ページを開いてすぐに使えます。</p>
+
+<h2>スマートフォンでも動きますか？</h2>
+<p>はい、スマホ・タブレット・PC の画面幅に合わせて表示が変わるレスポンシブ設計で、アプリのインストールも不要です。</p>
+
+<h2>重複なしで抽選するには？</h2>
+<p>範囲モードの「重複なしで抽選」にチェックを入れて生成してください。同じ値が2回以上出ない形で指定個数を抽出します。くじ引きの例はボタン1つで入力できます。</p>
+
+<h2>何個まで生成できますか？</h2>
+<p>1回あたり最大 10,000 個です。結果はコピーのほか CSV でダウンロードできます。</p>
+
+<h2>データや結果はサーバーに保存されますか？</h2>
+<p>いいえ。乱数生成はすべてブラウザ内で完了し、サーバーへの送信はありません。履歴も端末の localStorage に保存され、「履歴を消去」でいつでも削除できます。詳しくは<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p>
+
+<h2>16進出力やサイコロはできますか？</h2>
+<p>基数の選択で16進数に切り替えられるほか、サイコロモードでは面数・回数を指定して振り、合計と平均も表示します。</p>
+
+<h2>同じ乱数を再現できますか？</h2>
+<p>公平な抽選向けに予測不能な暗号学的乱数を使っているため、同じ列の再現はできません。シミュレーションで種を固定したい場合は、<a href="/code/">各言語のコード</a>と<a href="/mechanism/">仕組みの解説</a>を参照してください。</p>
+
+<h2>なぜ Math.random() ではなく crypto を使うのですか？</h2>
+<p><code>Math.random()</code> は予測可能性があり暗号に使えず、単純な整数化では剰余の偏りも残ります。当ツールは <code>crypto.getRandomValues()</code> と拒絶サンプリングで、どの値も等しい確率で出るようにしています。</p>
+
+<nav><a href="/">← ツールに戻って乱数を生成する</a></nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/about/">このサイトについて</a> ・
+    <a href="/privacy/">プライバシーポリシー</a>
+  </nav>
+  <p class="note">© 2026 乱数ジェネくん</p>
+</footer>
+</body>
+</html>

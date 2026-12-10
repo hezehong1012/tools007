@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{t.privacy.meta_title}}</title>
+<meta name="description" content="{{t.privacy.meta_desc}}" />
+{{hreflang}}
+<link rel="canonical" href="{{canonical}}" />
+<link rel="stylesheet" href="{{base}}/css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <p class="site-name"><a href="{{paths.home}}">{{t.common.brand}}</a></p>
+    <nav class="main-nav" aria-label="primary">
+      <a href="{{paths.home}}">{{t.common.nav_home}}</a>
+      <a href="{{paths.privacy}}">{{t.common.nav_privacy}}</a>
+    </nav>
+    <div class="lang-box">
+      <button type="button" class="lang-btn" id="lang-btn">🌐 {{t.common.language}} ▾</button>
+      <div class="lang-menu" id="lang-menu" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main class="page-narrow">
+  <h1 data-i18n="privacy.h1">{{t.privacy.h1}}</h1>
+  <p class="note" data-i18n="privacy.updated">{{t.privacy.updated}}</p>
+
+  <h2 data-i18n="privacy.s1_title">{{t.privacy.s1_title}}</h2>
+  <p data-i18n="privacy.s1_body">{{t.privacy.s1_body}}</p>
+
+  <h2 data-i18n="privacy.s2_title">{{t.privacy.s2_title}}</h2>
+  <p data-i18n="privacy.s2_body">{{t.privacy.s2_body}}</p>
+
+  <h2 data-i18n="privacy.s3_title">{{t.privacy.s3_title}}</h2>
+  <p data-i18n="privacy.s3_body">{{t.privacy.s3_body}}</p>
+
+  <h2 data-i18n="privacy.s4_title">{{t.privacy.s4_title}}</h2>
+  <p data-i18n="privacy.s4_body">{{t.privacy.s4_body}}</p>
+
+  <h2 data-i18n="privacy.s5_title">{{t.privacy.s5_title}}</h2>
+  <p data-i18n="privacy.s5_body">{{t.privacy.s5_body}}</p>
+
+  <nav><a href="{{paths.home}}" data-i18n="privacy.back">{{t.privacy.back}}</a></nav>
+</main>
+
+<footer class="site-footer">
+  <nav>
+    <a href="{{paths.home}}">{{t.common.nav_home}}</a>
+    <a href="{{paths.privacy}}">{{t.common.nav_privacy}}</a>
+  </nav>
+  <p class="note">{{t.common.rights}}</p>
+</footer>
+
+<script src="{{base}}/js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>このサイトについて：コンテンツ方針と参考資料【乱数ジェネくん】</title>
+<meta name="description" content="乱数ジェネくんは、登録不要でブラウザ内完結の乱数生成ツールです。サイトの趣旨、コンテンツの制作方針、技術的な根拠と参考資料について説明します。" />
+<link rel="canonical" href="https://ja-ransu-generator.driflyn.com/about/" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <p class="site-name"><a href="/">乱数ジェネくん</a></p>
+  <nav aria-label="サイト内メニュー"><a href="/">乱数生成ツール</a> <a href="/password/">パスワード生成</a> <a href="/faq/">FAQ</a></nav>
+</header>
+
+<main>
+<h1>このサイトについて</h1>
+<p>「乱数ジェネくん」は、最小・最大の範囲指定、重複なし抽選、16進出力、サイコロ、CSV 保存までを、ブラウザだけで完結できる無料の Web ツールです。「登録の手間なしに、公平で偏りのない乱数をすぐ使いたい」という要求にまっすぐ応えることを一番の目的にしています。</p>
+
+<h2>コンテンツの制作方針</h2>
+<ul>
+  <li><strong>実際に動くものだけを掲載</strong>：ツールはもちろん、各言語のコードも実行可能な形で示し、言語ごとの注意点を具体的に添えています。</li>
+  <li><strong>根拠のある解説</strong>：アルゴリズムの周期や性質、剰余の偏りの数字例など、確認できる事実に基づいて書いています。</li>
+  <li><strong>AI の利用について</strong>：下書きや資料整理には AI を活用していますが、技術的な事実の確認、コードの動作検証、構成や判断は人間が行い、そのまま無審査で公開することはしていません。</li>
+  <li><strong>ページを増やすための量産はしない</strong>：言語別のコードは1ページにまとめ、内容が薄いだけのページを作らない方針です。</li>
+</ul>
+
+<h2>技術的な根拠と参考</h2>
+<ul>
+  <li>ツールの乱数源：Web Crypto API の <code>crypto.getRandomValues()</code>（CSPRNG）</li>
+  <li>偏りの除去：範囲外の値を捨てる拒絶サンプリング（Rejection Sampling）</li>
+  <li>各言語の仕様：Python・Java・C・JavaScript・PHP・R・VBA の標準ライブラリ仕様</li>
+</ul>
+<p>解説に含まれる数値は、方式の性質を理解するためのものです。暗号や認証といった実装の最終判断は、各言語・ライブラリの最新の公式仕様を必ずご確認ください。</p>
+
+<h2>誤りのご指摘・お問い合わせ</h2>
+<p>記述の誤りや動作の不具合、ご要望はサイト運営者までお知らせください。内容は必要に応じて修正し、更新日を明記します。</p>
+<nav><a href="/">← トップページへ戻る</a></nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="フッターメニュー"><a href="/privacy/">プライバシーポリシー</a> ・ <a href="/faq/">よくある質問</a></nav>
+  <p class="note">© 2026 乱数ジェネくん</p>
+</footer>
+</body>
+</html>

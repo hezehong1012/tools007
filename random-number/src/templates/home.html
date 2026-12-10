@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{t.home.meta_title}}</title>
+<meta name="description" content="{{t.home.meta_desc}}" />
+{{hreflang}}
+<link rel="canonical" href="{{canonical}}" />
+<link rel="stylesheet" href="{{base}}/css/style.css" />
+{{jsonld}}
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <p class="site-name"><a href="{{paths.home}}">{{t.common.brand}}</a></p>
+    <nav class="main-nav" aria-label="primary">
+      <a href="{{paths.home}}">{{t.common.nav_home}}</a>
+      <a href="{{paths.privacy}}">{{t.common.nav_privacy}}</a>
+    </nav>
+    <div class="lang-box">
+      <button type="button" class="lang-btn" id="lang-btn">🌐 {{t.common.language}} ▾</button>
+      <div class="lang-menu" id="lang-menu" hidden></div>
+    </div>
+  </div>
+</header>
+
+<main class="page-wide">
+  <h1 data-i18n="home.h1">{{t.home.h1}}</h1>
+
+  <!-- 広告枠：中身が入るまでは非表示（:empty で折りたたむ） -->
+  <div class="ad-slot ad-top" data-ad="top"></div>
+
+  <div class="app-shell">
+    <aside class="ad-slot ad-rail ad-left" data-ad="left"></aside>
+
+  <div class="app-grid">
+    <section class="tool-card">
+      <div class="level-tabs" role="tablist">
+        <button type="button" class="level-tab" data-level="simple" aria-selected="true" data-i18n="home.tab_simple">{{t.home.tab_simple}}</button>
+        <button type="button" class="level-tab" data-level="advanced" aria-selected="false" data-i18n="home.tab_advanced">{{t.home.tab_advanced}}</button>
+        <button type="button" class="level-tab" data-level="llm" aria-selected="false" data-i18n="home.tab_llm">{{t.home.tab_llm}}</button>
+      </div>
+
+      <div class="level-panel" data-panel="simple">
+        <div class="field" id="field-mode">
+          <label for="r-mode" data-i18n="home.mode">{{t.home.mode}}</label>
+          <select id="r-mode">
+            <option value="normal" data-i18n="home.mode_normal">{{t.home.mode_normal}}</option>
+            <option value="lottery" data-i18n="home.mode_lottery">{{t.home.mode_lottery}}</option>
+          </select>
+        </div>
+        <div class="field" id="field-preset">
+          <span class="field-label" data-i18n="home.preset">{{t.home.preset}}</span>
+          <span class="inline">
+            <button type="button" class="copy-btn" id="preset-lotto" data-i18n="home.preset_lotto">{{t.home.preset_lotto}}</button>
+            <button type="button" class="copy-btn" id="preset-winner" data-i18n="home.preset_winner">{{t.home.preset_winner}}</button>
+          </span>
+        </div>
+        <div class="field">
+          <label for="r-valtype" data-i18n="home.valtype">{{t.home.valtype}}</label>
+          <select id="r-valtype">
+            <option value="integer" data-i18n="home.integer">{{t.home.integer}}</option>
+            <option value="decimal" data-i18n="home.decimal">{{t.home.decimal}}</option>
+            <option value="prime" data-i18n="home.prime">{{t.home.prime}}</option>
+            <option value="even" data-i18n="home.even">{{t.home.even}}</option>
+            <option value="odd" data-i18n="home.odd">{{t.home.odd}}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-min" data-i18n="home.min">{{t.home.min}}</label>
+          <input id="r-min" type="number" inputmode="decimal" value="1" />
+        </div>
+        <div class="field">
+          <label for="r-max" data-i18n="home.max">{{t.home.max}}</label>
+          <input id="r-max" type="number" inputmode="decimal" value="100" />
+        </div>
+        <div class="field">
+          <label for="r-count" data-i18n="home.count">{{t.home.count}}</label>
+          <input id="r-count" type="number" inputmode="numeric" min="1" value="10" />
+        </div>
+        <div class="field" id="field-dec" hidden>
+          <label for="r-dec" data-i18n="home.decimals">{{t.home.decimals}}</label>
+          <input id="r-dec" type="number" inputmode="numeric" min="0" max="10" value="2" />
+        </div>
+        <div class="field" id="field-dup">
+          <span class="field-label" data-i18n="home.dup">{{t.home.dup}}</span>
+          <span class="inline"><input id="r-unique" type="checkbox" checked /> <label for="r-unique" data-i18n="home.unique">{{t.home.unique}}</label></span>
+        </div>
+        <div class="field" id="field-int-opts">
+          <label class="field-label" for="r-base" data-i18n="home.base">{{t.home.base}}</label>
+          <select id="r-base">
+              <option value="2" data-i18n="home.base2">{{t.home.base2}}</option>
+              <option value="3" data-i18n="home.base3">{{t.home.base3}}</option>
+              <option value="4" data-i18n="home.base4">{{t.home.base4}}</option>
+              <option value="5" data-i18n="home.base5">{{t.home.base5}}</option>
+              <option value="6" data-i18n="home.base6">{{t.home.base6}}</option>
+              <option value="7" data-i18n="home.base7">{{t.home.base7}}</option>
+              <option value="8" data-i18n="home.base8">{{t.home.base8}}</option>
+              <option value="9" data-i18n="home.base9">{{t.home.base9}}</option>
+              <option value="10" selected data-i18n="home.base10">{{t.home.base10}}</option>
+              <option value="11" data-i18n="home.base11">{{t.home.base11}}</option>
+              <option value="12" data-i18n="home.base12">{{t.home.base12}}</option>
+              <option value="13" data-i18n="home.base13">{{t.home.base13}}</option>
+              <option value="14" data-i18n="home.base14">{{t.home.base14}}</option>
+              <option value="15" data-i18n="home.base15">{{t.home.base15}}</option>
+              <option value="16" data-i18n="home.base16">{{t.home.base16}}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-sort" data-i18n="home.sort">{{t.home.sort}}</label>
+          <select id="r-sort">
+            <option value="none" data-i18n="home.sort_none">{{t.home.sort_none}}</option>
+            <option value="asc" data-i18n="home.sort_asc">{{t.home.sort_asc}}</option>
+            <option value="desc" data-i18n="home.sort_desc">{{t.home.sort_desc}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="level-panel" data-panel="advanced" hidden>
+        <div class="sub-tabs" role="tablist">
+          <button type="button" class="sub-tab" data-sub="dist" aria-selected="true" data-i18n="home.adv_dist">{{t.home.adv_dist}}</button>
+          <button type="button" class="sub-tab" data-sub="seq" aria-selected="false" data-i18n="home.adv_seq">{{t.home.adv_seq}}</button>
+        </div>
+
+        <div class="sub-panel" data-subpanel="dist">
+          <div class="field">
+            <label for="a-dist" data-i18n="home.dist">{{t.home.dist}}</label>
+            <select id="a-dist">
+              <option value="uniform" data-i18n="home.dist_uniform">{{t.home.dist_uniform}}</option>
+              <option value="normal" data-i18n="home.dist_normal">{{t.home.dist_normal}}</option>
+              <option value="lognormal" data-i18n="home.dist_lognormal">{{t.home.dist_lognormal}}</option>
+              <option value="exp" data-i18n="home.dist_exp">{{t.home.dist_exp}}</option>
+              <option value="binom" data-i18n="home.dist_binom">{{t.home.dist_binom}}</option>
+              <option value="poisson" data-i18n="home.dist_poisson">{{t.home.dist_poisson}}</option>
+            </select>
+          </div>
+          <div class="field" id="field-a-valtype">
+            <label for="a-valtype" data-i18n="home.valtype">{{t.home.valtype}}</label>
+            <select id="a-valtype">
+              <option value="integer" data-i18n="home.integer">{{t.home.integer}}</option>
+              <option value="decimal" data-i18n="home.decimal">{{t.home.decimal}}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="a-min" data-i18n="home.min">{{t.home.min}}</label>
+            <input id="a-min" type="number" inputmode="decimal" value="1" />
+          </div>
+          <div class="field">
+            <label for="a-max" data-i18n="home.max">{{t.home.max}}</label>
+            <input id="a-max" type="number" inputmode="decimal" value="100" />
+          </div>
+          <div class="field" id="field-clip" hidden>
+            <span class="inline"><input id="a-clip" type="checkbox" /> <label for="a-clip" data-i18n="home.clip_range">{{t.home.clip_range}}</label></span>
+          </div>
+          <div class="field">
+            <label for="a-count" data-i18n="home.count">{{t.home.count}}</label>
+            <input id="a-count" type="number" inputmode="numeric" min="1" value="100" />
+          </div>
+          <div class="field" id="field-a-dec" hidden>
+            <label for="a-dec" data-i18n="home.decimals">{{t.home.decimals}}</label>
+            <input id="a-dec" type="number" inputmode="numeric" min="0" max="6" value="2" />
+          </div>
+          <div class="field" id="field-a-int-opts">
+            <span class="field-label" data-i18n="home.opts">{{t.home.opts}}</span>
+            <span class="inline"><input id="a-unique" type="checkbox" /> <label for="a-unique" data-i18n="home.unique">{{t.home.unique}}</label></span>
+            <select id="a-base">
+              <option value="2" data-i18n="home.base2">{{t.home.base2}}</option>
+              <option value="3" data-i18n="home.base3">{{t.home.base3}}</option>
+              <option value="4" data-i18n="home.base4">{{t.home.base4}}</option>
+              <option value="5" data-i18n="home.base5">{{t.home.base5}}</option>
+              <option value="6" data-i18n="home.base6">{{t.home.base6}}</option>
+              <option value="7" data-i18n="home.base7">{{t.home.base7}}</option>
+              <option value="8" data-i18n="home.base8">{{t.home.base8}}</option>
+              <option value="9" data-i18n="home.base9">{{t.home.base9}}</option>
+              <option value="10" selected data-i18n="home.base10">{{t.home.base10}}</option>
+              <option value="11" data-i18n="home.base11">{{t.home.base11}}</option>
+              <option value="12" data-i18n="home.base12">{{t.home.base12}}</option>
+              <option value="13" data-i18n="home.base13">{{t.home.base13}}</option>
+              <option value="14" data-i18n="home.base14">{{t.home.base14}}</option>
+              <option value="15" data-i18n="home.base15">{{t.home.base15}}</option>
+              <option value="16" data-i18n="home.base16">{{t.home.base16}}</option>
+            </select>
+          </div>
+          <div id="dist-params"></div>
+          <div class="field">
+            <label for="a-sort" data-i18n="home.sort">{{t.home.sort}}</label>
+            <select id="a-sort">
+              <option value="none" data-i18n="home.sort_none">{{t.home.sort_none}}</option>
+              <option value="asc" data-i18n="home.sort_asc">{{t.home.sort_asc}}</option>
+              <option value="desc" data-i18n="home.sort_desc">{{t.home.sort_desc}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sub-panel" data-subpanel="seq" hidden>
+          <div class="field">
+            <label for="a-seq" data-i18n="home.seq">{{t.home.seq}}</label>
+            <select id="a-seq">
+              <option value="arith" data-i18n="home.seq_arith">{{t.home.seq_arith}}</option>
+              <option value="geo" data-i18n="home.seq_geo">{{t.home.seq_geo}}</option>
+              <option value="fib" data-i18n="home.seq_fib">{{t.home.seq_fib}}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-count" data-i18n="home.count">{{t.home.count}}</label>
+            <input id="s-count" type="number" inputmode="numeric" min="1" max="100" value="10" />
+          </div>
+          <div id="seq-params"></div>
+          <div class="field">
+            <label for="s-sort" data-i18n="home.sort">{{t.home.sort}}</label>
+            <select id="s-sort">
+              <option value="none" data-i18n="home.sort_none">{{t.home.sort_none}}</option>
+              <option value="asc" data-i18n="home.sort_asc">{{t.home.sort_asc}}</option>
+              <option value="desc" data-i18n="home.sort_desc">{{t.home.sort_desc}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="inline"><input id="show-analysis" type="checkbox" checked /> <label for="show-analysis" data-i18n="home.show_analysis">{{t.home.show_analysis}}</label></span>
+        </div>
+      </div>
+
+      <div class="level-panel" data-panel="llm" hidden>
+        <p class="field-hint" data-i18n="home.llm_hint">{{t.home.llm_hint}}</p>
+        <textarea id="llm-input" rows="5" maxlength="200" data-i18n-ph="home.llm_placeholder" placeholder="{{t.home.llm_placeholder}}"></textarea>
+      <p class="llm-counter" id="llm-counter"></p>
+        <p class="disclaimer" data-i18n="home.llm_disclaimer">{{t.home.llm_disclaimer}}</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-gen" data-i18n="home.generate">{{t.home.generate}}</button>
+      </div>
+      <p id="msg-err" class="err" hidden></p>
+
+      <div class="output-block">
+        <p class="output-label" data-i18n="home.output_format">{{t.home.output_format}}</p>
+        <div class="copy-bar">
+          <button type="button" class="copy-btn" data-copy="vertical" data-i18n="home.copy_vertical">{{t.home.copy_vertical}}</button>
+          <button type="button" class="copy-btn" data-copy="horizontal" data-i18n="home.copy_horizontal">{{t.home.copy_horizontal}}</button>
+          <button type="button" class="copy-btn" id="btn-csv" data-i18n="home.csv">{{t.home.csv}}</button>
+          <button type="button" class="copy-btn" id="btn-xls" data-i18n="home.excel">{{t.home.excel}}</button>
+          <button type="button" class="copy-btn" data-copy="json" data-i18n="home.copy_json">{{t.home.copy_json}}</button>
+          <button type="button" class="copy-btn" data-copy="comma" data-i18n="home.copy_comma">{{t.home.copy_comma}}</button>
+          <button type="button" class="copy-btn" data-copy="touten" data-i18n="home.copy_touten">{{t.home.copy_touten}}</button>
+          <div class="drop">
+            <button type="button" class="copy-btn drop-toggle" data-i18n="home.more">{{t.home.more}} ▾</button>
+            <div class="drop-menu" hidden>
+              <button type="button" data-copy="space" data-i18n="home.copy_space">{{t.home.copy_space}}</button>
+              <button type="button" data-copy="quoted" data-i18n="home.copy_quoted">{{t.home.copy_quoted}}</button>
+              <button type="button" data-copy="sql" data-i18n="home.copy_sql">{{t.home.copy_sql}}</button>
+              <button type="button" data-copy="tuple" data-i18n="home.copy_tuple">{{t.home.copy_tuple}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="privacy-pill" data-i18n="home.privacy_pill">{{t.home.privacy_pill}}</p>
+    </section>
+
+    <section class="result-card">
+      <div class="result-head"><h2 data-i18n="home.result">{{t.home.result}}</h2></div>
+      <div class="numbers-col" id="out-numbers" aria-live="polite">
+        <p class="placeholder-text" id="out-placeholder" data-i18n="home.no_result">{{t.home.no_result}}</p>
+      </div>
+      <p class="summary" id="out-summary"></p>
+
+      <div class="analysis-box" id="analysis-box" hidden>
+        <h3 data-i18n="home.analysis_title">{{t.home.analysis_title}}</h3>
+        <dl id="stats-list" class="stats-grid"></dl>
+        <h4 data-i18n="home.histogram">{{t.home.histogram}}</h4>
+        <div id="histogram" class="histogram"></div>
+        <p class="uniformity" id="uniformity"></p>
+      </div>
+    </section>
+  </div>
+
+    <aside class="ad-slot ad-rail ad-right" data-ad="right"></aside>
+  </div>
+
+  <div class="ad-slot ad-bottom" data-ad="bottom"></div>
+
+  <details class="mini-gloss">
+    <summary data-i18n="home.gloss_title">{{t.home.gloss_title}}</summary>
+    <dl>
+      <dt data-i18n="home.gloss_rng">{{t.home.gloss_rng}}</dt>
+      <dd data-i18n="home.gloss_rng_d">{{t.home.gloss_rng_d}}</dd>
+      <dt data-i18n="home.gloss_prng">{{t.home.gloss_prng}}</dt>
+      <dd data-i18n="home.gloss_prng_d">{{t.home.gloss_prng_d}}</dd>
+      <dt data-i18n="home.gloss_seed">{{t.home.gloss_seed}}</dt>
+      <dd data-i18n="home.gloss_seed_d">{{t.home.gloss_seed_d}}</dd>
+      <dt data-i18n="home.gloss_fy">{{t.home.gloss_fy}}</dt>
+      <dd data-i18n="home.gloss_fy_d">{{t.home.gloss_fy_d}}</dd>
+    </dl>
+  </details>
+
+  <section class="foot-summary">
+    <ul>
+      <li data-i18n="home.foot_simple">{{t.home.foot_simple}}</li>
+      <li data-i18n="home.foot_advanced">{{t.home.foot_advanced}}</li>
+      <li data-i18n="home.foot_llm">{{t.home.foot_llm}}</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <nav>
+    <a href="{{paths.home}}">{{t.common.nav_home}}</a>
+    <a href="{{paths.privacy}}">{{t.common.nav_privacy}}</a>
+  </nav>
+  <p class="note">{{t.common.rights}}</p>
+</footer>
+
+<script src="{{base}}/js/i18n.js"></script>
+<script src="{{base}}/js/tool.js"></script>
+</body>
+</html>

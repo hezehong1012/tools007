@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Excelで乱数を生成する方法｜重複なし抽選の手順付き【乱数ジェネくん】</title>
+<meta name="description" content="ExcelのRAND・RANDBETWEENの基本から、RANDARRAYとSORTBYを使った重複なし抽選、旧バージョンでRANKを使う方法まで、実務で使える手順を具体的に解説。結果を固定するコツも。" />
+<meta property="og:title" content="Excelで乱数生成｜重複なし抽選の具体的な手順" />
+<meta property="og:description" content="RAND・RANDBETWEEN・RANDARRAY・SORTBY・RANK。重複しない抽選の作り方と結果の固定方法。" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="ja_JP" />
+<link rel="canonical" href="https://ja-ransu-generator.driflyn.com/excel/" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Excelで乱数を生成する方法：重複なし抽選の手順付き",
+      "description": "RAND・RANDBETWEEN・RANDARRAY・SORTBY・RANK を使った乱数生成と重複なし抽選の実務手順。",
+      "inLanguage": "ja",
+      "author": { "@type": "Organization", "name": "乱数ジェネくん運営" },
+      "publisher": { "@type": "Organization", "name": "乱数ジェネくん" },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ja-ransu-generator.driflyn.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Excelでの方法", "item": "https://ja-ransu-generator.driflyn.com/excel/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <p class="site-name"><a href="/">乱数ジェネくん</a></p>
+  <nav aria-label="サイト内メニュー">
+    <a href="/password/">パスワード生成</a>
+    <a href="/mechanism/">乱数の仕組み</a>
+    <a href="/excel/" aria-current="page">Excelでの方法</a>
+    <a href="/code/">各言語のコード</a>
+    <a href="/faq/">FAQ</a>
+  </nav>
+</header>
+
+<main>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ Excelでの方法</nav>
+<h1>Excelで乱数を生成する方法：重複なし抽選まで完全手順</h1>
+<p class="answer">1個だけ乱数を作るなら <code>RANDBETWEEN</code>、<strong>重複しない当選者を選ぶなら「ランダムな順位を付けて並べ替える」</strong>のが正解です。このページでは、新しい Excel（Microsoft 365）と旧バージョンの両方で、実際に動く式と手順を示します。</p>
+
+<h2>1. 基本の2関数：RAND と RANDBETWEEN</h2>
+<table>
+  <tr><th>関数</th><th>返る値</th><th>入力例</th></tr>
+  <tr><td><code>RAND()</code></td><td>0 以上 1 未満の実数</td><td><code>=RAND()</code> → 0.4827…</td></tr>
+  <tr><td><code>RANDBETWEEN(最小, 最大)</code></td><td>範囲内の整数</td><td><code>=RANDBETWEEN(1,100)</code> → 63</td></tr>
+</table>
+<p class="note">引数なしの <code>RAND()</code> でも、<code>RANDBETWEEN(1,100)</code> でも、<strong>シートが再計算されるたびに値が変わります</strong>（F9 キーでも変わります）。結果を残したいときは、セルをコピーして「値として貼り付け」で固定してください。</p>
+
+<h2>2. 重複なしの抽選（Microsoft 365 / 新しい Excel）</h2>
+<p>景品の当選者のように「同じ人を2回選ばない」抽選では、<code>RANDBETWEEN</code> を並べるだけでは重複が起きて使えません。次の方法が一番手早く確実です。</p>
+<p><strong>前提：</strong>A2:A101 に100名の名前（候補）が入っているとします。空いているセルに次の1式を入力します。</p>
+<pre><code>=INDEX(SORTBY(A2:A101,RANDARRAY(100)),SEQUENCE(10))</code></pre>
+<p>この式は、100個のランダムな値（<code>RANDARRAY(100)</code>）をキーに名前を並べ替え（<code>SORTBY</code>）、その先頭10個（<code>SEQUENCE(10)</code>）をスピルで返します。<strong>10名の当選者が重複なしで一気に表示され、1セルだけで完結</strong>します。当選数を変えたいときは <code>SEQUENCE(10)</code> の 10 を変更し、それに合わせて <code>RANDARRAY</code> の個数は候補数（ここでは100）のままにします。</p>
+
+<h3>仕組みを分けて書くなら</h3>
+<ol>
+  <li>B2:B101 に <code>=RANDARRAY(100)</code> を入力（候補ごとのランダム値）</li>
+  <li>C2 に <code>=SORTBY(A2:A101,B2:B101)</code> を入力（ランダム値の順に名前を並べ替え）</li>
+  <li>上から必要な人数を当選者とする</li>
+</ol>
+
+<h2>3. 旧バージョンの Excel：RAND と RANK で並べる</h2>
+<p><code>RANDARRAY</code> や <code>SORTBY</code> が使えないバージョンでは、補助列を2本使います。A2:A101 に100名の名前が入っている前提です。</p>
+<ol>
+  <li>B2 に <code>=RAND()</code> を入力し、B101 までコピー（1人1個のランダム値）</li>
+  <li>C2 に <code>=RANK(B2,$B$2:$B$101)</code> を入力し、C101 までコピー（ランダム値の順位）</li>
+  <li>C列の順位が <strong>1〜10</strong> の人が当選者。オートフィルターで「10 以下」を選ぶと抽出できます</li>
+</ol>
+<p><code>$B$2:$B$101</code> の <code>$</code>（絶対参照）を忘れると、コピーしたときに範囲がずれて順位が狂うので注意してください。</p>
+
+<h2>4. よくある失敗と注意点</h2>
+<ul>
+  <li><strong>RANDBETWEEN だけ並べて重複する</strong>：整数を直接当てる方式は重複を排除できません。順位付け方式を使ってください。</li>
+  <li><strong>結果を固定し忘れる</strong>：ファイルを開き直すと別の結果に変わります。確定後は「値の貼り付け」を忘れずに。</li>
+  <li><strong>候補の空白セル</strong>：名前列に空欄があると、それも1件として扱われます。範囲は実データに合わせてください。</li>
+  <li><strong>関数が #NAME? エラー</strong>：旧バージョンで新関数を使っている可能性があります。第3節の手順に切り替えてください。</li>
+</ul>
+
+<h2>5. Webツールなら、もっと手軽で結果が変わらない</h2>
+<p>Excel の関数は便利ですが、「再計算で変わる」「手順が多い」という手間があります。<a href="/">トップの乱数生成ツール</a>なら、範囲と個数を入れてボタンを押すだけで重複なし抽選ができ、結果は CSV で保存できます。アルゴリズムの違いについては<a href="/mechanism/">乱数の仕組み</a>も参照してください。プログラムで書きたい場合は<a href="/code/">各言語のコード</a>へ。</p>
+<nav><a href="/">← ツールに戻る</a></nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/about/">このサイトについて</a> ・
+    <a href="/privacy/">プライバシーポリシー</a> ・
+    <a href="/faq/">よくある質問</a>
+  </nav>
+  <p class="note">© 2026 乱数ジェネくん</p>
+</footer>
+</body>
+</html>

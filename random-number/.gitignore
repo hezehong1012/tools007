@@ -1,0 +1,11 @@
+# ローカル秘密情報（Cloudflare へは wrangler pages secret で登録する）
+.dev.vars
+.dev.vars.*
+
+# 依存とビルド生成物
+node_modules/
+dist/
+
+# 使い捨ての検証ファイル
+_xlsx-test.xlsx
+*.log

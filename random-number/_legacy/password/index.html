@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>パスワード生成ツール｜安全なランダム文字列を無料作成【乱数ジェネくん】</title>
+<meta name="description" content="暗号学的に安全なパスワードをブラウザ内で生成する無料ツール。長さ・文字種類の指定、紛らわしい文字の除外、エントロピー表示、複数個の一括生成とコピーに対応。登録不要でサーバー送信もありません。" />
+<meta property="og:title" content="パスワード生成ツール｜安全なランダム文字列を無料作成" />
+<meta property="og:description" content="CSPRNGで偏りなく生成。長さ・文字種指定、強度表示、複数一括コピー。端末内完結。" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ja_JP" />
+<link rel="canonical" href="https://ja-ransu-generator.driflyn.com/password/" />
+<link rel="stylesheet" href="/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "パスワードジェネレーター（乱数ジェネくん）",
+      "url": "https://ja-ransu-generator.driflyn.com/password/",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any",
+      "featureList": "長さ指定, 文字種類選択, 紛らわしい文字除外, エントロピー表示, 複数一括生成",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "description": "CSPRNG と拒絶サンプリングで偏りのない安全なパスワードを生成。端末内で処理されサーバー送信はない。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ja-ransu-generator.driflyn.com/" },
+        { "@type": "ListItem", "position": 2, "name": "パスワード生成", "item": "https://ja-ransu-generator.driflyn.com/password/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <p class="site-name"><a href="/">乱数ジェネくん</a></p>
+  <nav aria-label="サイト内メニュー">
+    <a href="/">乱数生成</a>
+    <a href="/password/" aria-current="page">パスワード生成</a>
+    <a href="/mechanism/">仕組み</a>
+    <a href="/excel/">Excel</a>
+    <a href="/code/">各言語</a>
+    <a href="/faq/">FAQ</a>
+  </nav>
+</header>
+
+<main>
+<nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ パスワード生成</nav>
+<h1>パスワード生成ツール：安全なランダム文字列を無料で</h1>
+<p class="answer">長さと使う文字を選んでボタンを押すだけで、<strong>予測不能なパスワード</strong>を複数個まとめて作れます。乱数は暗号学的 CSPRNG で生成し、<strong>入力内容がサーバーに送られることはありません</strong>。</p>
+
+<div class="tool">
+  <div class="field">
+    <label for="p-length">長さ</label>
+    <input id="p-length" type="range" min="4" max="128" value="16" />
+    <span class="badge" id="p-length-out">16</span>
+  </div>
+  <div class="field">
+    <label for="p-count">生成する個数</label>
+    <input id="p-count" type="number" min="1" max="50" value="5" inputmode="numeric" />
+  </div>
+  <div class="field">
+    <label>使う文字</label>
+    <span class="inline"><input id="p-lower" type="checkbox" checked /> 小文字</span>
+    <span class="inline"><input id="p-upper" type="checkbox" checked /> 大文字</span>
+    <span class="inline"><input id="p-digit" type="checkbox" checked /> 数字</span>
+    <span class="inline"><input id="p-symbol" type="checkbox" /> 記号</span>
+  </div>
+  <div class="field">
+    <label>読み間違い対策</label>
+    <span class="inline"><input id="p-exclude" type="checkbox" checked /> 紛らわしい文字（I l 1 O 0 o）を使わない</span>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" id="btn-pgen">パスワードを生成する</button>
+    <button type="button" class="btn btn-ghost" id="p-copy-all">すべてコピー</button>
+  </div>
+  <p id="p-err" class="err" hidden></p>
+
+  <div id="p-result" hidden>
+    <span class="meter" id="p-meter"></span>
+    <p class="note" id="p-bits"></p>
+    <div id="p-list"></div>
+  </div>
+  <p class="privacy-pill">🔒 端末内で生成・サーバー送信なし。生成したパスワードは当サイトからは見えません。</p>
+</div>
+
+<h2>強いパスワードの考え方</h2>
+<p>強さは「<strong>エントロピー</strong>」、すなわち何通りの候補があるかで決まり、<code>長さ × log₂(文字種類数)</code> の bit 数で表されます。例えば、文字種 64 種（6bit）で長さ 16 なら 96bit で、総当たりに現実的な時間では耐えられる水準です。覚えやすくするために文字を減らすより、<strong>長さを確保するほうが強度への効率がよい</strong>ことが分かります。</p>
+<ul>
+  <li><strong>同じパスワードの使い回しをしない</strong>：1サービス1パスワード。漏えい時の被害を横展開させない。</li>
+  <li><strong>辞書にある単語や人名・日付をそのまま使わない</strong>：類推や辞書攻撃で真っ先に試されます。</li>
+  <li><strong>重要なサービスでは多要素認証（MFA）を併用</strong>：パスワード単体より一段安全になります。</li>
+</ul>
+
+<h2>なぜオンラインツールでも安全なのか</h2>
+<p>このツールは、パスワードの元となる乱数をブラウザ標準の <code>crypto.getRandomValues()</code> で端末内に生成し、サーバーを一切経由しません。各文字の選択には拒絶サンプリングを使い、どの文字も等しい確率で選ばれます。仕組みの詳細は<a href="/mechanism/">乱数の仕組み</a>、通常の乱数を作りたい場合は<a href="/">乱数生成ツール</a>をご利用ください。</p>
+<nav><a href="/">← ホームに戻る</a></nav>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/about/">このサイトについて</a> ・
+    <a href="/privacy/">プライバシーポリシー</a> ・
+    <a href="/faq/">よくある質問</a>
+  </nav>
+  <p class="note">© 2026 乱数ジェネくん</p>
+</footer>
+
+<script src="/js/password.js" defer></script>
+</body>
+</html>
