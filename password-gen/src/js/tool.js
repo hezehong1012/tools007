@@ -1,5 +1,6 @@
 /* password-gen — ブラウザ内のみで動作するパスワード生成（外部送信なし）
  * 乱数は crypto.getRandomValues（暗号学的に安全）を使用。
+ * 複数パスワードを一括生成し、個別コピー／全コピーに対応。
  */
 (function () {
   'use strict';
@@ -15,16 +16,27 @@
   var el = {
     length:    document.getElementById('pw-length'),
     lengthVal: document.getElementById('length-val'),
+    count:     document.getElementById('pw-count'),
     upper:     document.getElementById('opt-upper'),
     lower:     document.getElementById('opt-lower'),
     digit:     document.getElementById('opt-digit'),
     symbol:    document.getElementById('opt-symbol'),
     similar:   document.getElementById('opt-similar'),
     gen:       document.getElementById('btn-gen'),
-    value:     document.getElementById('pw-value'),
-    copy:      document.getElementById('btn-copy'),
+    list:      document.getElementById('pw-list'),
+    copyAll:   document.getElementById('btn-copy-all'),
     strength:  document.getElementById('strength')
   };
+  var quick = Array.prototype.slice.call(document.querySelectorAll('.quick-count button'));
+
+  var I18N = {
+    copy:      el.list.getAttribute('data-copy') || 'Copy',
+    copied:    el.list.getAttribute('data-copied') || 'Copied',
+    copiedAll: el.list.getAttribute('data-copied-all') || 'All copied',
+    err:       el.list.getAttribute('data-err') || 'Select at least one character set.'
+  };
+
+  var passwords = [];
 
   /* 0..max-1 の一様乱数（rejection sampling で偏りを除去） */
   function randomInt(max) {
@@ -66,45 +78,13 @@
     el.strength.hidden = false;
   }
 
-  function messageNoCharset() {
-    var lang = (document.documentElement.lang || 'ja').toLowerCase();
-    var msg = {
-      ja: '少なくとも1つの文字種を選択してください。',
-      en: 'Select at least one character set.',
-      'zh-cn': '请至少选择一种字符类型。',
-      'zh-tw': '請至少選擇一種字元類型。'
-    };
-    el.value.textContent = msg[lang] || msg.en;
-    el.strength.hidden = true;
-    el.copy.disabled = true;
+  function flash(btn, text) {
+    var old = btn.textContent;
+    btn.textContent = text;
+    setTimeout(function () { btn.textContent = old; }, 1500);
   }
 
-  function generate() {
-    var len = Math.min(64, Math.max(4, parseInt(el.length.value, 10) || 16));
-    var chars = pool();
-    if (!chars.length) { messageNoCharset(); return; }
-
-    var out = '';
-    for (var i = 0; i < len; i++) out += chars.charAt(randomInt(chars.length));
-    el.value.textContent = out;
-    el.copy.disabled = false;
-    paintStrength(chars.length, len);
-  }
-
-  function copy() {
-    var text = el.value.textContent;
-    if (!text || el.copy.disabled) return;
-    function done() {
-      var old = el.copy.textContent;
-      var lang = (document.documentElement.lang || 'ja').toLowerCase();
-      el.copy.textContent = ({ ja: 'コピーしました', en: 'Copied', 'zh-cn': '已复制', 'zh-tw': '已複製' })[lang] || 'Copied';
-      setTimeout(function () { el.copy.textContent = old; }, 1500);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
-    }
+  function writeClipboard(text, done) {
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -115,14 +95,93 @@
       try { document.execCommand('copy'); done(); } catch (e) {}
       document.body.removeChild(ta);
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function makeRow(value, index) {
+    var row = document.createElement('div');
+    row.className = 'pw-row';
+
+    var idx = document.createElement('span');
+    idx.className = 'idx';
+    idx.textContent = index + 1;
+
+    var code = document.createElement('code');
+    code.textContent = value;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ghost';
+    btn.textContent = I18N.copy;
+    btn.addEventListener('click', function () {
+      writeClipboard(value, function () { flash(btn, I18N.copied); });
+    });
+
+    row.appendChild(idx);
+    row.appendChild(code);
+    row.appendChild(btn);
+    return row;
+  }
+
+  function render() {
+    el.list.innerHTML = '';
+    passwords.forEach(function (value, i) {
+      el.list.appendChild(makeRow(value, i));
+    });
+  }
+
+  function generate() {
+    var len = Math.min(64, Math.max(4, parseInt(el.length.value, 10) || 16));
+    var count = Math.min(20, Math.max(1, parseInt(el.count.value, 10) || 5));
+    el.count.value = count;
+    var chars = pool();
+
+    if (!chars.length) {
+      passwords = [];
+      var p = document.createElement('p');
+      p.className = 'placeholder';
+      p.textContent = I18N.err;
+      el.list.innerHTML = '';
+      el.list.appendChild(p);
+      el.strength.hidden = true;
+      el.copyAll.disabled = true;
+      return;
+    }
+
+    passwords = [];
+    for (var i = 0; i < count; i++) {
+      var out = '';
+      for (var j = 0; j < len; j++) out += chars.charAt(randomInt(chars.length));
+      passwords.push(out);
+    }
+
+    render();
+    el.copyAll.disabled = false;
+    paintStrength(chars.length, len);
   }
 
   el.length.addEventListener('input', function () { el.lengthVal.textContent = el.length.value; });
   el.gen.addEventListener('click', generate);
-  el.copy.addEventListener('click', copy);
+  el.copyAll.addEventListener('click', function () {
+    if (!passwords.length) return;
+    writeClipboard(passwords.join('\n'), function () { flash(el.copyAll, I18N.copiedAll); });
+  });
+  quick.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      el.count.value = btn.getAttribute('data-count');
+      quick.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      generate();
+    });
+  });
   Array.prototype.forEach.call(
     [el.upper, el.lower, el.digit, el.symbol, el.similar],
-    function (box) { box.addEventListener('change', function () { if (!el.copy.disabled) generate(); }); }
+    function (box) { box.addEventListener('change', function () { if (passwords.length) generate(); }); }
   );
+
+  quick.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-count') === '5'); });
   generate();
 })();

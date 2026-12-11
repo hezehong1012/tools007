@@ -46,6 +46,18 @@ h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
 .field label { font-weight: 700; min-width: 4.5em; }
 .field input[type="range"] { flex: 1; min-width: 160px; max-width: 360px; accent-color: var(--blue); }
 .field output { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2em; text-align: right; }
+.field input[type="number"] {
+  font: inherit; font-size: 1rem; width: 5em; padding: .35rem .5rem;
+  border: 1px solid #aebfd8; border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.quick-count { display: inline-flex; gap: .3rem; }
+.quick-count button {
+  font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer;
+  color: var(--blue); background: #fff; border: 1px solid var(--line);
+  border-radius: 6px; padding: .2em .7em;
+}
+.quick-count button:hover, .quick-count button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 .opts { display: grid; gap: .5rem 1.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 1.1rem; }
 .opts label { display: flex; align-items: center; gap: .5em; font-size: .92rem; cursor: pointer; }
@@ -67,13 +79,20 @@ h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
 .strength.lv3 { background: #2e9e5b; }
 .strength.lv4 { background: #177245; }
 
-.pw-box { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
-.pw-box code {
-  flex: 1; min-width: 14em; font-size: 1.05rem; font-weight: 700;
+.pw-list { display: flex; flex-direction: column; gap: .45rem; }
+.pw-list .placeholder { color: var(--muted); font-size: .9rem; margin: 0; }
+.pw-row { display: flex; align-items: center; gap: .6rem; }
+.pw-row .idx {
+  font-size: .78rem; font-weight: 700; color: var(--muted);
+  min-width: 1.8em; text-align: right; font-variant-numeric: tabular-nums;
+}
+.pw-row code {
+  flex: 1; min-width: 0; font-size: 1rem; font-weight: 700;
   font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   word-break: break-all; background: var(--soft); border: 1px solid var(--line);
-  border-radius: 8px; padding: .7em .8em;
+  border-radius: 8px; padding: .55em .7em;
 }
+.pw-row .ghost { flex: none; font-size: .78rem; padding: .35em .7em; }
 .ghost {
   font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
   background: #fff; color: var(--blue); border: 1px solid var(--blue);
@@ -81,6 +100,7 @@ h1 { font-size: 1.5rem; margin: 0 0 .35rem; }
 }
 .ghost:hover:not(:disabled) { background: var(--soft); }
 .ghost:disabled { opacity: .45; cursor: default; }
+.pw-actions { margin-top: .8rem; }
 .privacy { font-size: .78rem; color: var(--green); font-weight: 600; margin: .8rem 0 0; }
 
 .back { text-align: center; font-size: .88rem; margin-top: 1.4rem; }

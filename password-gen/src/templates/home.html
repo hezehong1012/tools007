@@ -31,6 +31,17 @@
       <output id="length-val" for="pw-length">16</output>
     </div>
 
+    <div class="field">
+      <label for="pw-count">{{t.home.count}}</label>
+      <input type="number" id="pw-count" min="1" max="20" value="5" />
+      <span class="quick-count">
+        <button type="button" data-count="1">1</button>
+        <button type="button" data-count="5">5</button>
+        <button type="button" data-count="10">10</button>
+        <button type="button" data-count="20">20</button>
+      </span>
+    </div>
+
     <div class="opts">
       <label><input type="checkbox" id="opt-upper" checked /> <span>{{t.home.uppercase}}</span></label>
       <label><input type="checkbox" id="opt-lower" checked /> <span>{{t.home.lowercase}}</span></label>
@@ -47,9 +58,15 @@
       <h2>{{t.home.result}}</h2>
       <span class="strength" id="strength" hidden></span>
     </div>
-    <div class="pw-box">
-      <code id="pw-value">{{t.home.no_result}}</code>
-      <button type="button" class="ghost" id="btn-copy" disabled>{{t.home.copy}}</button>
+    <div class="pw-list" id="pw-list"
+         data-copy="{{t.home.copy}}"
+         data-copied="{{t.home.copied}}"
+         data-copied-all="{{t.home.copied_all}}"
+         data-err="{{t.home.err_no_charset}}">
+      <p class="placeholder" id="pw-placeholder">{{t.home.no_result}}</p>
+    </div>
+    <div class="pw-actions">
+      <button type="button" class="ghost" id="btn-copy-all" disabled>{{t.home.copy_all}}</button>
     </div>
     <p class="privacy">{{t.home.privacy_pill}}</p>
   </section>
