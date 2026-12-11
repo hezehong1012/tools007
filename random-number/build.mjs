@@ -211,5 +211,10 @@ footer{margin-top:40px;font-size:12px;color:#94a3b8}
 `;
 writeFileSync(join(DIST, 'index.html'), hub, 'utf8');
 
+/* IndexNow: key 文件放到域名根路径（https://tools007.com/<key>.txt）。
+ * Bing/Yandex 等校验时会请求这个 URL，内容必须是 key 本身。 */
+const INDEXNOW_KEY = 'e0c60f22af654bd083544491519e71db';
+writeFileSync(join(DIST, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, 'utf8');
+
 console.log(`build ok: ${written.length} pages, ${urls.length} sitemap urls → dist${BASE}/`);
 written.forEach(f => console.log('  ' + f.replace(ROOT + '\\', '')));
