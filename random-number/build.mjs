@@ -17,13 +17,24 @@ const OUT = join(DIST, BASE.replace(/^\//, ''));   /* dist/random-number */
 
 /* 言語定義：dir=出力ディレクトリ, htmlLang, hreflang, urlPrefix */
 const LOCALES = [
-  { code: 'ja',    dir: '',          htmlLang: 'ja',    prefix: '',        label: 'ja' },
-  { code: 'en',    dir: 'en',        htmlLang: 'en',    prefix: '/en',     label: 'en' },
+  { code: 'ja',    dir: '',          htmlLang: 'ja-JP', prefix: '',        label: 'ja-JP' },
+  { code: 'en',    dir: 'en',        htmlLang: 'en-US', prefix: '/en',     label: 'en-US' },
   { code: 'zh-cn', dir: 'zh-cn',     htmlLang: 'zh-CN', prefix: '/zh-cn',  label: 'zh-CN' },
-  { code: 'zh-tw', dir: 'zh-tw',     htmlLang: 'zh-TW', prefix: '/zh-tw',  label: 'zh-TW' }
+  { code: 'zh-tw', dir: 'zh-tw',     htmlLang: 'zh-TW', prefix: '/zh-tw',  label: 'zh-TW' },
+  { code: 'hi',    dir: 'hi',        htmlLang: 'hi-IN', prefix: '/hi',     label: 'hi-IN' },
+  { code: 'id',    dir: 'id',        htmlLang: 'id-ID', prefix: '/id',     label: 'id-ID' },
+  { code: 'pt-br', dir: 'pt-br',     htmlLang: 'pt-BR', prefix: '/pt-br',  label: 'pt-BR' },
+  { code: 'es',    dir: 'es',        htmlLang: 'es-MX', prefix: '/es',     label: 'es-MX' },
+  { code: 'ar',    dir: 'ar',        htmlLang: 'ar-EG', prefix: '/ar',     label: 'ar-EG', rtl: true },
+  { code: 'vi',    dir: 'vi',        htmlLang: 'vi-VN', prefix: '/vi',     label: 'vi-VN' },
+  { code: 'de',    dir: 'de',        htmlLang: 'de-DE', prefix: '/de',     label: 'de-DE' },
+  { code: 'fr',    dir: 'fr',        htmlLang: 'fr-FR', prefix: '/fr',     label: 'fr-FR' }
 ];
 
-const LAST_MOD = '2026-12-10';
+/* 隐私页只保留日/中/英；其余语言由 Worker 301 到英文隐私页 */
+const PRIVACY_LOCALES = LOCALES.filter(l => ['ja', 'en', 'zh-cn', 'zh-tw'].includes(l.code));
+
+const LAST_MOD = '2026-12-11';
 
 function loadLocale(code) {
   return JSON.parse(readFileSync(join(SRC, 'locales', `${code}.json`), 'utf8'));
@@ -44,11 +55,23 @@ function canonicalFor(loc, page) {
   return SITE + (page === 'home' ? p.home : p.privacy);
 }
 function hreflangBlock(page) {
-  const lines = LOCALES.map(l => {
+  const list = page === 'privacy' ? PRIVACY_LOCALES : LOCALES;
+  const lines = list.map(l => {
     const url = canonicalFor(l, page);
     return `<link rel="alternate" hreflang="${l.label}" href="${url}" />`;
   });
-  lines.push(`<link rel="alternate" hreflang="x-default" href="${canonicalFor(LOCALES[0], page)}" />`);
+  if (page === 'home') {
+    /* 英語圏は /en/ に集約（英国・ナイジェリアなど） */
+    const en = LOCALES.find(l => l.code === 'en');
+    lines.push(`<link rel="alternate" hreflang="en-GB" href="${canonicalFor(en, page)}" />`);
+    lines.push(`<link rel="alternate" hreflang="en-NG" href="${canonicalFor(en, page)}" />`);
+    /* スペイン語は /es/ を主入口にし、メキシコ以外も同じページへ */
+    const es = LOCALES.find(l => l.code === 'es');
+    lines.push(`<link rel="alternate" hreflang="es" href="${canonicalFor(es, page)}" />`);
+  }
+  /* 隐私页默认英文；功能页默认日文 */
+  const fallback = page === 'privacy' ? LOCALES.find(l => l.code === 'en') : LOCALES[0];
+  lines.push(`<link rel="alternate" hreflang="x-default" href="${canonicalFor(fallback, page)}" />`);
   return lines.join('\n');
 }
 
@@ -99,6 +122,7 @@ function render(template, t, loc, page) {
   out = out.replace(/\{\{paths\.([a-zA-Z0-9_]+)\}\}/g, (_, k) => paths[k] || BASE + '/');
   out = out.replace(/\{\{base\}\}/g, BASE);
   out = out.replace(/\{\{lang\}\}/g, loc.htmlLang);
+  out = out.replace(/\{\{dir\}\}/g, loc.rtl ? 'rtl' : 'ltr');
   out = out.replace(/\{\{canonical\}\}/g, escapeAttr(canonicalFor(loc, page)));
   out = out.replace(/\{\{hreflang\}\}/g, hreflangBlock(page));
   out = out.replace(/\{\{jsonld\}\}/g, page === 'home' ? jsonLdHome(t, loc) : jsonLdPrivacy(t, loc));
@@ -108,7 +132,7 @@ function render(template, t, loc, page) {
   const i18nTag = `<script src="${BASE}/js/i18n.js"></script>`;
   out = out.replace(
     i18nTag,
-    `<script>window.__BASE__=${JSON.stringify(BASE)};window.__LOCALE__=${payload};</script>\n${i18nTag}`
+    `<script>window.__BASE__=${JSON.stringify(BASE)};window.__CORE__=${JSON.stringify(loc.code)};window.__LOCALE__=${payload};</script>\n${i18nTag}`
   );
   return out;
 }
@@ -140,10 +164,12 @@ for (const loc of LOCALES) {
   writeFileSync(homeOut, render(homeTpl, t, loc, 'home'), 'utf8');
   written.push(homeOut);
 
-  const privOut = join(base, 'privacy', 'index.html');
-  mkdirp(dirname(privOut));
-  writeFileSync(privOut, render(privacyTpl, t, loc, 'privacy'), 'utf8');
-  written.push(privOut);
+  if (PRIVACY_LOCALES.includes(loc)) {
+    const privOut = join(base, 'privacy', 'index.html');
+    mkdirp(dirname(privOut));
+    writeFileSync(privOut, render(privacyTpl, t, loc, 'privacy'), 'utf8');
+    written.push(privOut);
+  }
 }
 
 /* 静的アセット */
@@ -159,10 +185,12 @@ if (existsSync(nf)) {
   writeFileSync(nf, readFileSync(nf, 'utf8').replace(/(href|src)="\/(css|js)\//g, `$1="${BASE}/$2/`), 'utf8');
 }
 
-/* sitemap：核心4言語のみ、home と privacy の2ページ。サブパス配下に置く */
+/* sitemap：功能页12言語 + 隐私页4言語 */
 const urls = [];
 for (const loc of LOCALES) {
   urls.push({ loc: canonicalFor(loc, 'home'), priority: '1.0' });
+}
+for (const loc of PRIVACY_LOCALES) {
   urls.push({ loc: canonicalFor(loc, 'privacy'), priority: '0.4' });
 }
 const sitemap =

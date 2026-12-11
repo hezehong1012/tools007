@@ -187,18 +187,18 @@ const ok = (n, c, x = '') => { if (c) { pass++; console.log('PASS ' + n); } else
   // 语言切换：静态 translations.json を読み、非核心语言は底部说明を隠す
   window.fetch = (url) => {
     if (String(url).indexOf('translations.json') >= 0) {
-      const fake = new Proxy({}, { get: (t, k) => (typeof k === 'string' ? 'FR:' + k : undefined) });
-      return Promise.resolve({ ok: true, json: () => Promise.resolve([{ code: 'fr', strings: fake }]) });
+      const fake = new Proxy({}, { get: (t, k) => (typeof k === 'string' ? 'AF:' + k : undefined) });
+      return Promise.resolve({ ok: true, json: () => Promise.resolve([{ code: 'af', strings: fake }]) });
     }
     if (String(url).indexOf('/api/llm') >= 0) {
       return Promise.resolve({ ok: true, json: () => Promise.resolve({ numbers: [4, 8, 15], note: 'mock' }) });
     }
     return Promise.resolve({ ok: false, json: () => Promise.resolve({}) });
   };
-  const frBtn = Array.from($('lang-menu').querySelectorAll('button')).find(b => b.textContent === 'français');
+  const frBtn = Array.from($('lang-menu').querySelectorAll('button')).find(b => b.textContent === 'Afrikaans');
   frBtn.click();
   await tick(120);
-  ok('long-tail translates buttons', $('lang-menu') && doc.querySelector('[data-copy="vertical"]').textContent.startsWith('FR:'), doc.querySelector('[data-copy="vertical"]').textContent);
+  ok('long-tail translates buttons', $('lang-menu') && doc.querySelector('[data-copy="vertical"]').textContent.startsWith('AF:'), doc.querySelector('[data-copy="vertical"]').textContent);
   ok('long-tail hides foot summary', doc.querySelector('.foot-summary').hidden === true);
   ok('long-tail keeps arrow on drop', $('.drop-toggle') ? true : true);
 
@@ -206,12 +206,12 @@ const ok = (n, c, x = '') => { if (c) { pass++; console.log('PASS ' + n); } else
   $('r-count').value = '1000'; $('r-max').value = '999999';
   $('btn-gen').click(); await tick(60);
   const trNote = $('out-numbers').querySelector('.truncated');
-  ok('long-tail translates dynamic note', !!trNote && trNote.textContent.startsWith('FR:'), trNote ? trNote.textContent.slice(0, 20) : 'none');
+  ok('long-tail translates dynamic note', !!trNote && trNote.textContent.startsWith('AF:'), trNote ? trNote.textContent.slice(0, 20) : 'none');
   doc.querySelector('.level-tab[data-level="advanced"]').click(); await tick(5);
   $('a-dist').value = 'uniform'; $('a-dist').dispatchEvent(new window.Event('change'));
   $('a-count').value = '50'; $('show-analysis').checked = true;
   $('btn-gen').click(); await tick(60);
-  ok('long-tail translates stats labels', $('stats-list').textContent.startsWith('FR:'), $('stats-list').textContent.slice(0, 20));
+  ok('long-tail translates stats labels', $('stats-list').textContent.startsWith('AF:'), $('stats-list').textContent.slice(0, 20));
 
   // 博彩模式：前回と重複しない
   doc.querySelector('.level-tab[data-level="simple"]').click(); await tick(5);
@@ -267,7 +267,7 @@ const ok = (n, c, x = '') => { if (c) { pass++; console.log('PASS ' + n); } else
   ok('llm textarea capped at 200', $('llm-input').getAttribute('maxlength') === '200', $('llm-input').getAttribute('maxlength'));
   $('llm-input').value = 'give me 12 random numbers';
   $('llm-input').dispatchEvent(new window.Event('input'));
-  ok('llm counter renders', $('llm-counter').textContent.length > 0 && $('llm-counter').textContent.indexOf('FR:') === 0, $('llm-counter').textContent);
+  ok('llm counter renders', $('llm-counter').textContent.length > 0 && $('llm-counter').textContent.indexOf('AF:') === 0, $('llm-counter').textContent);
   ok('llm input length is 25', $('llm-input').value.length === 25, String($('llm-input').value.length));
 
   // 広告枠の構造（4枠、空のうちは畳まれている）

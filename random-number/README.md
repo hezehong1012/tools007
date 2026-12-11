@@ -9,7 +9,7 @@
 
 ```
 src/templates/    home.html / privacy.html（プレースホルダ {{t.xxx}} / {{base}} / {{paths.x}}）
-src/locales/      ja.json / en.json / zh-cn.json / zh-tw.json（収録4言語の全文言）
+src/locales/      ja / en / zh-cn / zh-tw / hi / id / pt-br / es / ar / vi / de / fr（12言語）
 src/css/style.css
 src/js/i18n.js    言語メニュー・長尾言語のクライアント翻訳
 src/js/tool.js    生成ロジック（通常 / 進階 / LLM）
@@ -24,7 +24,7 @@ _legacy/          旧8ページ構成のアーカイブ（デプロイ対象外�
 ## ビルドとデプロイ
 
 ```bash
-node build.mjs        # src → dist/random-number/*（8ページ + sitemap + 404 + ルートのハブ）
+node build.mjs        # src → dist/random-number/*（機能12 + 隐私4 = 16ページ + sitemap + 404 + ルートのハブ）
 node test-dom.js      # jsdom スモークテスト（71項目）
 npx wrangler deploy   # Worker「tools007」を tools007.com/* に反映
 ```
@@ -42,10 +42,28 @@ npx wrangler deploy   # Worker「tools007」を tools007.com/* に反映
 | en | `/random-number/en/` | `/random-number/en/privacy/` |
 | zh-cn | `/random-number/zh-cn/` | `/random-number/zh-cn/privacy/` |
 | zh-tw | `/random-number/zh-tw/` | `/random-number/zh-tw/privacy/` |
+| hi | `/random-number/hi/` | 301 → `/random-number/en/privacy/` |
+| id | `/random-number/id/` | 301 → `/random-number/en/privacy/` |
+| pt-br | `/random-number/pt-br/` | 301 → `/random-number/en/privacy/` |
+| es | `/random-number/es/` | 301 → `/random-number/en/privacy/` |
+| ar | `/random-number/ar/` | 301 → `/random-number/en/privacy/` |
+| vi | `/random-number/vi/` | 301 → `/random-number/en/privacy/` |
+| de | `/random-number/de/` | 301 → `/random-number/en/privacy/` |
+| fr | `/random-number/fr/` | 301 → `/random-number/en/privacy/` |
 
-sitemap は `https://tools007.com/random-number/sitemap.xml`（8 URL）。長尾170言語は右上の言語メニューから
-`/random-number/translations.json` を読んで端末側翻訳（URL を作らない＝収録させない）。
+sitemap は `https://tools007.com/random-number/sitemap.xml`（機能12 + 隐私4 = 16 URL）。
+機能ページは12言語で独立URLを持つ。その他の言語は右上の言語メニューから
+`/random-number/translations.json` を読んで端末側翻訳する（URL を作らない）。
 未知パスは `404.html` を 404 ステータスで返す。
+
+### 多言語の追加
+
+1. `scripts/merge-locales.py` で既存の `translations.json` と追加訳をマージし、`src/locales/<code>.json` を生成。
+2. `build.mjs` の `LOCALES` に追加（`htmlLang` / hreflang / prefix を指定）。
+3. `src/js/i18n.js` の `CORE` と `LANGS` に追加。
+4. 隐私ページは増やさず、`worker/index.js` の `PRIVACY_REDIRECT` に追加して英語へ301。
+
+RTL 言語は `LOCALES` の `rtl: true` を指定すると `dir="rtl"` が付与される。
 
 ## API
 
@@ -56,6 +74,12 @@ sitemap は `https://tools007.com/random-number/sitemap.xml`（8 URL）。長尾
 
 - 安全整数 2⁵³−1 = 9,007,199,254,740,991。超えたら打ち切り（等比・フィボナッチは自動停止して注記）。
 - 数列の件数上限 100、通常生成の件数上限 10,000。
+
+## IndexNow
+
+key は `e0c60f22af654bd083544491519e71db`。`build.mjs` が `dist/<key>.txt` を生成し、
+`https://tools007.com/<key>.txt` で検証できる。URL 一覧は sitemap（16 URL）から作成し、
+`www.bing.com/indexnow` と `api.indexnow.org/indexnow` の両方へ POST する。
 
 ## メモ
 

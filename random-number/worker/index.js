@@ -11,6 +11,7 @@
 import { handleLlm, json } from './llm.js';
 
 const BASE = '/random-number';
+const PRIVACY_REDIRECT = /^\/random-number\/(hi|id|pt-br|es|ar|vi|de|fr)\/privacy\/?$/;
 
 export default {
   async fetch(request, env) {
@@ -20,6 +21,11 @@ export default {
     // /random-number → /random-number/（相対リンクの基準を揃える）
     if (path === BASE) {
       return Response.redirect(url.origin + BASE + '/' + url.search, 301);
+    }
+
+    // 隐私页只保留日/中/英，其余语言统一 301 到英文
+    if (PRIVACY_REDIRECT.test(path)) {
+      return Response.redirect(url.origin + BASE + '/en/privacy/' + url.search, 301);
     }
 
     // API

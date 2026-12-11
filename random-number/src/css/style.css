@@ -190,3 +190,17 @@ input[type="range"] { width: 100%; max-width: 280px; }
   .stats-grid { grid-template-columns: 1fr; }
   .hist-row { grid-template-columns: 5.2em minmax(0,1fr) 2.6em; }
 }
+
+/* RTL（アラビア語 etc.）— direction とメニュー類の反転 */
+[dir="rtl"] body { direction: rtl; }
+[dir="rtl"] .lang-menu,
+[dir="rtl"] .drop-menu { right: auto; left: 0; }
+[dir="rtl"] .lang-menu button,
+[dir="rtl"] .drop-menu button { text-align: right; }
+[dir="rtl"] .llm-counter,
+[dir="rtl"] .hist-row .hcount { text-align: left; }
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea { direction: rtl; }
+[dir="rtl"] code,
+[dir="rtl"] pre { direction: ltr; unicode-bidi: isolate; }

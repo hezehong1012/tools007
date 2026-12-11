@@ -1,16 +1,20 @@
 /* 国際化(i18n) — 言語メニューと切替。
- * 核心4言語(ja/en/zh-cn/zh-tw)は専用URLへ遷移、その他は事前生成した静的
+ * 核心言語は専用URLへ遷移、その他は事前生成した静的
  * 翻訳 JSON（/translations.json）を端末側で適用する。実行時の翻訳 API は使わない。
  * ページ内の翻訳対象は [data-i18n]（本文）と [data-i18n-ph]（placeholder）。
  */
 (function () {
   'use strict';
   var BASE = window.__BASE__ || '';
-  var CORE = { ja: '', en: '/en', 'zh-cn': '/zh-cn', 'zh-tw': '/zh-tw' };
+  var CORE = {
+    ja: '', en: '/en', 'zh-cn': '/zh-cn', 'zh-tw': '/zh-tw',
+    hi: '/hi', id: '/id', 'pt-br': '/pt-br', es: '/es',
+    ar: '/ar', vi: '/vi', de: '/de', fr: '/fr'
+  };
   var STORE_KEY = 'ransu_locale';
   var DATA_URL = BASE + '/translations.json';
 
-  /* [code, native name] — 核心4言語＋主要言語（Google Translate 互換コード） */
+  /* [code, native name] — コア言語＋主要言語（Google Translate 互換コード） */
   var LANGS = [
     ['ja', '日本語', 1], ['en', 'English', 1], ['zh-cn', '简体中文', 1], ['zh-tw', '繁體中文', 1],
     ['af', 'Afrikaans'], ['sq', 'Shqip'], ['am', 'አማርኛ'], ['ar', 'العربية'], ['hy', 'հայերեն'],
@@ -26,7 +30,7 @@
     ['la', 'Latina'], ['lv', 'latviešu'], ['lt', 'lietuvių'], ['lb', 'Lëtzebuergesch'], ['mk', 'македонски'],
     ['mg', 'Malagasy'], ['ms', 'Bahasa Melayu'], ['ml', 'മലയാളം'], ['mt', 'Malti'], ['mi', 'te reo Māori'],
     ['mr', 'मराठी'], ['mn', 'монгол'], ['ne', 'नेपाली'], ['no', 'norsk'], ['or', 'ଓଡ଼ିଆ'], ['ps', 'پښتو'],
-    ['fa', 'فارسی'], ['pl', 'polski'], ['pt', 'português'], ['pa', 'ਪੰਜਾਬੀ'], ['ro', 'română'], ['ru', 'русский'],
+    ['fa', 'فارسی'], ['pl', 'polski'], ['pt-br', 'Português (Brasil)'], ['pt', 'português'], ['pa', 'ਪੰਜਾਬੀ'], ['ro', 'română'], ['ru', 'русский'],
     ['sm', 'gagana Samoa'], ['sr', 'српски'], ['st', 'Sesotho'], ['sn', 'chiShona'], ['sd', 'سنڌي'],
     ['si', 'සිංහල'], ['sk', 'slovenčina'], ['sl', 'slovenščina'], ['so', 'Soomaali'], ['su', 'Basa Sunda'],
     ['sw', 'Kiswahili'], ['sv', 'svenska'], ['tg', 'тоҷикӣ'], ['ta', 'தமிழ்'], ['tt', 'татарча'],
@@ -49,6 +53,7 @@
   }
 
   function currentCore() {
+    if (window.__CORE__) return window.__CORE__;
     var l = document.documentElement.lang.toLowerCase();
     return (l === 'zh-cn' || l === 'zh-tw') ? l : (l === 'en' ? 'en' : 'ja');
   }
